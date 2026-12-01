@@ -59,22 +59,22 @@ class SeekerProfilePage extends ConsumerWidget {
                       ProfileMenuItemData(
                         icon: Icons.auto_awesome_outlined,
                         label: 'Kỹ năng',
-                        onTap: () => comingSoon('Kỹ năng'),
+                        onTap: () => context.push('/profile/skills'),
                       ),
                       ProfileMenuItemData(
                         icon: Icons.work_outline_rounded,
                         label: 'Kinh nghiệm',
-                        onTap: () => comingSoon('Kinh nghiệm'),
+                        onTap: () => context.push('/profile/experiences'),
                       ),
                       ProfileMenuItemData(
                         icon: Icons.school_outlined,
                         label: 'Học vấn',
-                        onTap: () => comingSoon('Học vấn'),
+                        onTap: () => context.push('/profile/educations'),
                       ),
                       ProfileMenuItemData(
                         icon: Icons.calendar_month_outlined,
                         label: 'Lịch rảnh',
-                        onTap: () => comingSoon('Lịch rảnh'),
+                        onTap: () => context.push('/profile/availability'),
                       ),
                       ProfileMenuItemData(
                         icon: Icons.assignment_outlined,

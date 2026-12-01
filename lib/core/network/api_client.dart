@@ -62,6 +62,31 @@ class ApiClient {
     }
   }
 
+  Future<Map<String, dynamic>> put(
+    String path, {
+    Object? data,
+    String? token,
+  }) async {
+    try {
+      final response = await _dio.put<Object?>(
+        path,
+        data: data,
+        options: _optionsFor(token),
+      );
+      return _asMap(response.data);
+    } on DioException catch (error) {
+      throw _mapError(error);
+    }
+  }
+
+  Future<void> delete(String path, {String? token}) async {
+    try {
+      await _dio.delete<Object?>(path, options: _optionsFor(token));
+    } on DioException catch (error) {
+      throw _mapError(error);
+    }
+  }
+
   Options? _optionsFor(String? token) => token == null
       ? null
       : Options(headers: {'Authorization': 'Bearer $token'});

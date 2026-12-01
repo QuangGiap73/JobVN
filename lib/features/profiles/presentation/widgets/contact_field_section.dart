@@ -115,17 +115,18 @@ class _SharingIndicator extends StatelessWidget {
     height: 15,
     decoration: BoxDecoration(
       shape: BoxShape.circle,
-      color: selected ? const Color(0xFF6155F5) : Colors.transparent,
+      color: selected ? Colors.white : Colors.transparent,
       border: Border.all(
-        color: selected ? const Color(0xFF8177FF) : const Color(0x801A1A1A),
+        color: selected ? const Color(0xFF6155F5) : const Color(0x801A1A1A),
+        width: 1,
       ),
     ),
     child: selected
         ? Container(
             margin: const EdgeInsets.all(2),
-            decoration: BoxDecoration(
+            decoration: const BoxDecoration(
               shape: BoxShape.circle,
-              border: Border.all(color: Colors.white, width: 1),
+              color: Color(0xFF6155F5),
             ),
           )
         : null,

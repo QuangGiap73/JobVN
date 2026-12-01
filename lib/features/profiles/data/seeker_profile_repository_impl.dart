@@ -30,6 +30,82 @@ class SeekerProfileRepositoryImpl implements SeekerProfileRepository {
     return SeekerProfileMapper.overview(json);
   }
 
+  @override
+  Future<SeekerProfileOverview> updateSkills(SkillsUpdate update) async {
+    final tokens = await _requireTokens();
+    final json = await _remote.updateSkills(
+      tokens.accessToken,
+      update.toJson(),
+    );
+    return SeekerProfileMapper.overview(json);
+  }
+
+  @override
+  Future<WorkExperience> addExperience(SaveExperienceInput input) async {
+    final tokens = await _requireTokens();
+    final json = await _remote.addExperience(
+      tokens.accessToken,
+      input.toJson(),
+    );
+    return SeekerProfileMapper.experience(json);
+  }
+
+  @override
+  Future<WorkExperience> updateExperience(
+    String id,
+    SaveExperienceInput input,
+  ) async {
+    final tokens = await _requireTokens();
+    final json = await _remote.updateExperience(
+      tokens.accessToken,
+      id,
+      input.toJson(),
+    );
+    return SeekerProfileMapper.experience(json);
+  }
+
+  @override
+  Future<void> deleteExperience(String id) async {
+    final tokens = await _requireTokens();
+    await _remote.deleteExperience(tokens.accessToken, id);
+  }
+
+  @override
+  Future<Education> addEducation(SaveEducationInput input) async {
+    final tokens = await _requireTokens();
+    final json = await _remote.addEducation(tokens.accessToken, input.toJson());
+    return SeekerProfileMapper.education(json);
+  }
+
+  @override
+  Future<Education> updateEducation(String id, SaveEducationInput input) async {
+    final tokens = await _requireTokens();
+    final json = await _remote.updateEducation(
+      tokens.accessToken,
+      id,
+      input.toJson(),
+    );
+    return SeekerProfileMapper.education(json);
+  }
+
+  @override
+  Future<void> deleteEducation(String id) async {
+    final tokens = await _requireTokens();
+    await _remote.deleteEducation(tokens.accessToken, id);
+  }
+
+  @override
+  Future<SeekerProfileOverview> updateAvailability(
+    AvailabilityUpdate update,
+  ) async {
+    final tokens = await _requireTokens();
+    final json = await _remote.updateAvailability(
+      tokens.accessToken,
+      update.toJson(),
+    );
+    return SeekerProfileMapper.overview(json);
+  }
+
   Future<AuthTokens> _requireTokens() async {
     final tokens = await _tokens.read();
     if (tokens == null) {
