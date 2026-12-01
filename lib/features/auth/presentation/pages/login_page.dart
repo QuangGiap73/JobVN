@@ -23,6 +23,7 @@ class LoginPage extends ConsumerWidget {
           FormError(state.errorMessage),
           const FieldLabel('Email', required: true),
           TextFormField(
+            style: authInputTextStyle,
             key: const Key('login_email'),
             keyboardType: TextInputType.emailAddress,
             textInputAction: TextInputAction.next,
@@ -33,6 +34,7 @@ class LoginPage extends ConsumerWidget {
           const SizedBox(height: 16),
           const FieldLabel('Mật khẩu', required: true),
           TextFormField(
+            style: authInputTextStyle,
             key: const Key('login_password'),
             obscureText: state.obscurePassword,
             onChanged: controller.passwordChanged,
@@ -114,7 +116,13 @@ class LoginPage extends ConsumerWidget {
   Future<void> _submit(BuildContext context, WidgetRef ref) async {
     final result = await ref.read(loginControllerProvider.notifier).submit();
     if (!context.mounted || result == null) return;
-    if (result.status == AuthStatus.authenticated) context.go('/home');
+    if (result.status == AuthStatus.authenticated) {
+      context.go(
+        result.user?.role == AccountRole.jobSeeker
+            ? '/onboarding/career-stage'
+            : '/home',
+      );
+    }
     if (result.status == AuthStatus.emailVerificationRequired) {
       ref
           .read(verificationControllerProvider.notifier)

@@ -36,6 +36,7 @@ class ForgotPasswordPage extends ConsumerWidget {
           FormError(state.errorMessage),
           const FieldLabel('Email', required: true),
           TextFormField(
+            style: authInputTextStyle,
             key: const Key('forgot_password_email'),
             initialValue: state.email,
             keyboardType: TextInputType.emailAddress,

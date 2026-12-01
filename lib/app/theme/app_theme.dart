@@ -17,27 +17,42 @@ abstract final class AppTheme {
       textTheme: interTextTheme,
       primaryTextTheme: interTextTheme,
       inputDecorationTheme: InputDecorationTheme(
+        isDense: true,
         filled: true,
         fillColor: Colors.white.withValues(alpha: .72),
         hintStyle: const TextStyle(
           fontFamily: 'Inter',
           fontSize: 14,
           fontWeight: FontWeight.w400,
-          height: 1,
+          height: 17 / 14,
           letterSpacing: 0,
           color: Color(0x801A1A1A),
         ),
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: 16,
-          vertical: 15,
+        constraints: const BoxConstraints(minHeight: 45, maxHeight: 45),
+        contentPadding: const EdgeInsets.fromLTRB(18, 14, 24, 14),
+        prefixIconConstraints: const BoxConstraints(
+          minWidth: 45,
+          maxWidth: 45,
+          minHeight: 45,
+          maxHeight: 45,
         ),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(10),
-          borderSide: const BorderSide(color: Color(0xFFD8D8E0)),
+        suffixIconConstraints: const BoxConstraints(
+          minWidth: 45,
+          maxWidth: 45,
+          minHeight: 45,
+          maxHeight: 45,
         ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(10),
-          borderSide: const BorderSide(color: Color(0xFFD8D8E0)),
+        border: const OutlineInputBorder(
+          borderRadius: BorderRadius.all(Radius.circular(10)),
+          borderSide: BorderSide(color: Color(0x331A1A1A), width: 1),
+        ),
+        enabledBorder: const OutlineInputBorder(
+          borderRadius: BorderRadius.all(Radius.circular(10)),
+          borderSide: BorderSide(color: Color(0x331A1A1A), width: 1),
+        ),
+        disabledBorder: const OutlineInputBorder(
+          borderRadius: BorderRadius.all(Radius.circular(10)),
+          borderSide: BorderSide(color: Color(0x331A1A1A), width: 1),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),

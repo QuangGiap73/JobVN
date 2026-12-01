@@ -77,7 +77,13 @@ class VerifyEmailPage extends ConsumerWidget {
         .read(verificationControllerProvider.notifier)
         .verify();
     if (!context.mounted || result == null) return;
-    if (result.status == AuthStatus.authenticated) context.go('/home');
+    if (result.status == AuthStatus.authenticated) {
+      context.go(
+        result.user?.role == AccountRole.jobSeeker
+            ? '/onboarding/career-stage'
+            : '/home',
+      );
+    }
     if (result.status == AuthStatus.loginRequired) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(

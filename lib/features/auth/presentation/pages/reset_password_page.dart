@@ -35,6 +35,7 @@ class ResetPasswordPage extends ConsumerWidget {
           FormError(state.errorMessage),
           const FieldLabel('Mật khẩu mới', required: true),
           TextFormField(
+            style: authInputTextStyle,
             obscureText: state.obscurePassword,
             onChanged: controller.newPasswordChanged,
             decoration: InputDecoration(
@@ -54,6 +55,7 @@ class ResetPasswordPage extends ConsumerWidget {
           const SizedBox(height: 12),
           const FieldLabel('Xác nhận mật khẩu mới', required: true),
           TextFormField(
+            style: authInputTextStyle,
             obscureText: state.obscureConfirmation,
             onChanged: controller.confirmationChanged,
             decoration: InputDecoration(

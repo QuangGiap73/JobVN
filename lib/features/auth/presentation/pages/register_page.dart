@@ -29,6 +29,7 @@ class RegisterPage extends ConsumerWidget {
           FormError(state.errorMessage),
           const FieldLabel('Họ và tên', required: true),
           TextFormField(
+            style: authInputTextStyle,
             key: const Key('register_name'),
             textCapitalization: TextCapitalization.words,
             textInputAction: TextInputAction.next,
@@ -46,8 +47,13 @@ class RegisterPage extends ConsumerWidget {
                     ? 'DD/MM/YYYY'
                     : _displayDate(state.dateOfBirth!),
                 style: TextStyle(
+                  fontFamily: 'Inter',
+                  fontSize: 14,
+                  fontWeight: FontWeight.w400,
+                  height: 17 / 14,
+                  letterSpacing: 0,
                   color: state.dateOfBirth == null
-                      ? const Color(0xFF9999A2)
+                      ? const Color(0x801A1A1A)
                       : null,
                 ),
               ),
@@ -56,6 +62,7 @@ class RegisterPage extends ConsumerWidget {
           const SizedBox(height: 14),
           const FieldLabel('Email', required: true),
           TextFormField(
+            style: authInputTextStyle,
             key: const Key('register_email'),
             keyboardType: TextInputType.emailAddress,
             textInputAction: TextInputAction.next,
@@ -77,6 +84,7 @@ class RegisterPage extends ConsumerWidget {
           ),
           const SizedBox(height: 7),
           TextFormField(
+            style: authInputTextStyle,
             key: const Key('register_password'),
             obscureText: state.obscurePassword,
             onChanged: controller.passwordChanged,
@@ -96,6 +104,7 @@ class RegisterPage extends ConsumerWidget {
           ),
           const SizedBox(height: 10),
           TextFormField(
+            style: authInputTextStyle,
             key: const Key('register_confirmation'),
             obscureText: state.obscureConfirmation,
             onChanged: controller.confirmationChanged,
@@ -114,49 +123,10 @@ class RegisterPage extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: 12),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SizedBox(
-                width: 24,
-                height: 24,
-                child: Checkbox(
-                  value: state.acceptTerms,
-                  onChanged: state.isLoading
-                      ? null
-                      : (value) => controller.termsChanged(value ?? false),
-                  materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                  visualDensity: VisualDensity.compact,
-                  side: const BorderSide(color: Color(0xFF77777F)),
-                ),
-              ),
-              const SizedBox(width: 8),
-              const Expanded(
-                child: Text.rich(
-                  TextSpan(
-                    text: 'Tôi chấp nhận ',
-                    children: [
-                      TextSpan(
-                        text: 'Điều khoản sử dụng',
-                        style: TextStyle(decoration: TextDecoration.underline),
-                      ),
-                      TextSpan(text: ' và '),
-                      TextSpan(
-                        text: 'Chính sách\nvề quyền riêng tư.',
-                        style: TextStyle(decoration: TextDecoration.underline),
-                      ),
-                    ],
-                  ),
-                  style: TextStyle(
-                    fontFamily: 'Inter',
-                    fontSize: 13,
-                    fontWeight: FontWeight.w400,
-                    height: 1.2,
-                    color: Color(0xFF66666E),
-                  ),
-                ),
-              ),
-            ],
+          _TermsAgreement(
+            checked: state.acceptTerms,
+            enabled: !state.isLoading,
+            onChanged: controller.termsChanged,
           ),
           const SizedBox(height: 12),
           PrimaryButton(
@@ -236,4 +206,121 @@ class RegisterPage extends ConsumerWidget {
       context.go('/home');
     }
   }
+}
+
+class _TermsAgreement extends StatelessWidget {
+  const _TermsAgreement({
+    required this.checked,
+    required this.enabled,
+    required this.onChanged,
+  });
+
+  final bool checked;
+  final bool enabled;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    checked: checked,
+    enabled: enabled,
+    label: 'Đồng ý Điều khoản sử dụng và Chính sách về quyền riêng tư',
+    child: InkWell(
+      onTap: enabled ? () => onChanged(!checked) : null,
+      borderRadius: BorderRadius.circular(4),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 1),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SizedBox(
+              width: 18,
+              height: 38,
+              child: Center(
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 150),
+                  width: 18,
+                  height: 18,
+                  decoration: BoxDecoration(
+                    color: checked
+                        ? const Color(0xFF6155F5)
+                        : Colors.transparent,
+                    borderRadius: BorderRadius.circular(3),
+                    border: Border.all(
+                      color: checked
+                          ? const Color(0xFF6155F5)
+                          : const Color(0x991A1A1A),
+                      width: 1,
+                    ),
+                  ),
+                  alignment: Alignment.center,
+                  child: checked
+                      ? const Icon(
+                          Icons.check_rounded,
+                          size: 13,
+                          color: Colors.white,
+                        )
+                      : null,
+                ),
+              ),
+            ),
+            const SizedBox(width: 12),
+            const Expanded(
+              child: SizedBox(
+                height: 38,
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text.rich(
+                    TextSpan(
+                      text: 'Tôi chấp nhận ',
+                      children: [
+                        TextSpan(
+                          text: 'Điều khoản sử dụng',
+                          style: TextStyle(
+                            decoration: TextDecoration.underline,
+                            decorationColor: Color(0x991A1A1A),
+                            decorationStyle: TextDecorationStyle.solid,
+                            decorationThickness: 1,
+                          ),
+                        ),
+                        TextSpan(text: ' và '),
+                        TextSpan(
+                          text: 'Chính sách',
+                          style: TextStyle(
+                            decoration: TextDecoration.underline,
+                            decorationColor: Color(0x991A1A1A),
+                            decorationStyle: TextDecorationStyle.solid,
+                            decorationThickness: 1,
+                          ),
+                        ),
+                        TextSpan(text: '\n'),
+                        TextSpan(
+                          text: 'về quyền riêng tư.',
+                          style: TextStyle(
+                            decoration: TextDecoration.underline,
+                            decorationColor: Color(0x991A1A1A),
+                            decorationStyle: TextDecorationStyle.solid,
+                            decorationThickness: 1,
+                          ),
+                        ),
+                      ],
+                    ),
+                    style: TextStyle(
+                      fontFamily: 'Inter',
+                      fontSize: 14,
+                      fontWeight: FontWeight.w400,
+                      height: 17 / 14,
+                      letterSpacing: 0,
+                      color: Color(0x991A1A1A),
+                      decorationColor: Color(0x991A1A1A),
+                      decorationThickness: .8,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
 }

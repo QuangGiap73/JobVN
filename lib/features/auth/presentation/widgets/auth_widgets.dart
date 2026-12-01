@@ -4,6 +4,15 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+const authInputTextStyle = TextStyle(
+  fontFamily: 'Inter',
+  fontSize: 14,
+  fontWeight: FontWeight.w400,
+  height: 17 / 14,
+  letterSpacing: 0,
+  color: Color(0xFF1A1A1A),
+);
+
 // =====================================================
 // AUTH SCAFFOLD
 // =====================================================
