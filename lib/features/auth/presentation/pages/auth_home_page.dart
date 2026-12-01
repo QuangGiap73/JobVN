@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import '../../../../shared/widgets/app_bottom_navigation.dart';
 import '../../../../shared/widgets/app_tab_background.dart';
+import '../../../profiles/presentation/pages/seeker_profile_page.dart';
 import '../../domain/auth_models.dart';
 import '../providers/auth_providers.dart';
 
@@ -22,57 +22,15 @@ class _AuthHomePageState extends ConsumerState<AuthHomePage> {
     return Scaffold(
       backgroundColor: Colors.transparent,
       extendBody: true,
-      extendBodyBehindAppBar: true,
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        surfaceTintColor: Colors.transparent,
-        elevation: 0,
-        title: const Text('JobVN'),
-        actions: [
-          IconButton(
-            tooltip: 'Đăng xuất',
-            onPressed: () async {
-              await ref.read(sessionControllerProvider.notifier).logout();
-              if (context.mounted) context.go('/login');
-            },
-            icon: const Icon(Icons.logout_rounded),
-          ),
-        ],
-      ),
       body: AppTabBackground(
-        child: Center(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Icon(
-                  Icons.check_circle_rounded,
-                  color: Color(0xFF6552F3),
-                  size: 70,
-                ),
-                const SizedBox(height: 18),
-                Text(
-                  'Xin chào, ${account?.fullName ?? 'bạn'}!',
-                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  account?.role == AccountRole.employer
-                      ? 'Tài khoản Người thuê'
-                      : 'Tài khoản Người tìm việc',
-                ),
-                const SizedBox(height: 8),
-                const Text(
-                  'Đăng nhập thành công. Trang chủ nghiệp vụ sẽ được xây dựng ở module tiếp theo.',
-                  textAlign: TextAlign.center,
-                ),
-              ],
-            ),
+        child: switch (_currentTab) {
+          4 when account?.role == AccountRole.jobSeeker =>
+            const SeekerProfilePage(),
+          _ => _TabPlaceholder(
+            title: _tabTitle(_currentTab),
+            accountName: account?.fullName,
           ),
-        ),
+        },
       ),
       bottomNavigationBar: AppBottomNavigation(
         currentIndex: _currentTab,
@@ -80,4 +38,47 @@ class _AuthHomePageState extends ConsumerState<AuthHomePage> {
       ),
     );
   }
+
+  String _tabTitle(int index) => switch (index) {
+    0 => 'Khám phá',
+    1 => 'Đã lưu',
+    2 => 'Tìm kiếm',
+    3 => 'Ứng tuyển',
+    _ => 'Cá nhân',
+  };
+}
+
+class _TabPlaceholder extends StatelessWidget {
+  const _TabPlaceholder({required this.title, this.accountName});
+
+  final String title;
+  final String? accountName;
+
+  @override
+  Widget build(BuildContext context) => SafeArea(
+    child: Center(
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(
+              Icons.check_circle_rounded,
+              color: Color(0xFF6552F3),
+              size: 70,
+            ),
+            const SizedBox(height: 18),
+            Text(
+              title,
+              style: Theme.of(
+                context,
+              ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
+            ),
+            const SizedBox(height: 8),
+            Text('Xin chào, ${accountName ?? 'bạn'}!'),
+          ],
+        ),
+      ),
+    ),
+  );
 }

@@ -9,6 +9,7 @@ import '../../features/auth/presentation/pages/reset_password_page.dart';
 import '../../features/auth/presentation/pages/role_selection_page.dart';
 import '../../features/auth/presentation/pages/verify_email_page.dart';
 import '../../features/profiles/presentation/pages/career_stage_page.dart';
+import '../../features/profiles/presentation/pages/contact_information_page.dart';
 
 final appRouter = GoRouter(
   initialLocation: '/login',
@@ -30,6 +31,10 @@ final appRouter = GoRouter(
     GoRoute(path: '/register', builder: (_, _) => const RegisterPage()),
     GoRoute(path: '/verify-email', builder: (_, _) => const VerifyEmailPage()),
     GoRoute(path: '/home', builder: (_, _) => const AuthHomePage()),
+    GoRoute(
+      path: '/profile/contact-information',
+      builder: (_, _) => const ContactInformationPage(),
+    ),
     GoRoute(
       path: '/onboarding/career-stage',
       builder: (_, _) => const CareerStagePage(),

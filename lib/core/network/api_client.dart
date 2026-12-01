@@ -45,6 +45,23 @@ class ApiClient {
     }
   }
 
+  Future<Map<String, dynamic>> patch(
+    String path, {
+    Object? data,
+    String? token,
+  }) async {
+    try {
+      final response = await _dio.patch<Object?>(
+        path,
+        data: data,
+        options: _optionsFor(token),
+      );
+      return _asMap(response.data);
+    } on DioException catch (error) {
+      throw _mapError(error);
+    }
+  }
+
   Options? _optionsFor(String? token) => token == null
       ? null
       : Options(headers: {'Authorization': 'Bearer $token'});

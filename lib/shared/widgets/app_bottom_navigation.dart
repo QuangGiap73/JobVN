@@ -57,7 +57,7 @@ class AppBottomNavigation extends StatelessWidget {
                     height: 80,
                     child: DecoratedBox(
                       decoration: BoxDecoration(
-                        color: const Color(0x1A1A1A1A),
+                        color: const Color(0xFFE8E8EA),
                         borderRadius: BorderRadius.circular(40),
                         border: Border.all(
                           color: const Color(0x99FFFFFF),
