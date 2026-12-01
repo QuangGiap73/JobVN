@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:dio/dio.dart';
 import '../config/api_config.dart';
 import '../error/app_exception.dart';
@@ -82,6 +84,24 @@ class ApiClient {
   Future<void> delete(String path, {String? token}) async {
     try {
       await _dio.delete<Object?>(path, options: _optionsFor(token));
+    } on DioException catch (error) {
+      throw _mapError(error);
+    }
+  }
+
+  Future<void> putBytes(
+    String url,
+    Uint8List bytes, {
+    required Map<String, String> headers,
+    void Function(int sent, int total)? onSendProgress,
+  }) async {
+    try {
+      await Dio().put<void>(
+        url,
+        data: Stream<List<int>>.value(bytes),
+        options: Options(headers: headers),
+        onSendProgress: onSendProgress,
+      );
     } on DioException catch (error) {
       throw _mapError(error);
     }

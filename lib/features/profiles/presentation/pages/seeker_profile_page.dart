@@ -44,7 +44,7 @@ class SeekerProfilePage extends ConsumerWidget {
                     area: profile?.area ?? 'Chưa cập nhật khu vực',
                     avatarUrl: profile?.avatarUrl,
                     verified: session.account?.emailVerified == true,
-                    onEdit: () => comingSoon('Cập nhật thông tin cơ bản'),
+                    onEdit: () => context.push('/profile/basic-information'),
                   ),
                   const SizedBox(height: 14),
                   ProfileMenuSection(
@@ -79,7 +79,7 @@ class SeekerProfilePage extends ConsumerWidget {
                       ProfileMenuItemData(
                         icon: Icons.assignment_outlined,
                         label: 'CV của tôi',
-                        onTap: () => comingSoon('CV của tôi'),
+                        onTap: () => context.push('/profile/cvs'),
                       ),
                     ],
                   ),
@@ -108,7 +108,9 @@ class SeekerProfilePage extends ConsumerWidget {
                         label: session.account?.hasPassword == false
                             ? 'Thiết lập mật khẩu'
                             : 'Đổi mật khẩu',
-                        onTap: () => comingSoon('Bảo mật mật khẩu'),
+                        onTap: session.account?.hasPassword == false
+                            ? () => comingSoon('Thiết lập mật khẩu')
+                            : () => context.push('/profile/change-password'),
                       ),
                     ],
                   ),

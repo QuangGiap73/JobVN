@@ -3,6 +3,8 @@ class SeekerProfileOverview {
     required this.fullName,
     this.avatarUrl,
     this.area,
+    this.address,
+    this.profileLink,
     this.phone,
     this.contactEmail,
     this.zalo,
@@ -15,6 +17,8 @@ class SeekerProfileOverview {
   final String fullName;
   final String? avatarUrl;
   final String? area;
+  final String? address;
+  final String? profileLink;
   final String? phone;
   final String? contactEmail;
   final String? zalo;
@@ -27,6 +31,8 @@ class SeekerProfileOverview {
     String? fullName,
     String? avatarUrl,
     String? area,
+    String? address,
+    String? profileLink,
     String? phone,
     String? contactEmail,
     String? zalo,
@@ -38,6 +44,8 @@ class SeekerProfileOverview {
     fullName: fullName ?? this.fullName,
     avatarUrl: avatarUrl ?? this.avatarUrl,
     area: area ?? this.area,
+    address: address ?? this.address,
+    profileLink: profileLink ?? this.profileLink,
     phone: phone ?? this.phone,
     contactEmail: contactEmail ?? this.contactEmail,
     zalo: zalo ?? this.zalo,
@@ -46,6 +54,27 @@ class SeekerProfileOverview {
     educations: educations ?? this.educations,
     availability: availability ?? this.availability,
   );
+}
+
+class BasicProfileUpdate {
+  const BasicProfileUpdate({
+    required this.fullName,
+    required this.area,
+    required this.address,
+    required this.profileLink,
+  });
+
+  final String fullName;
+  final String? area;
+  final String? address;
+  final String? profileLink;
+
+  Map<String, dynamic> toJson() => {
+    'fullName': fullName,
+    'area': area,
+    'address': address,
+    'profileLink': profileLink,
+  };
 }
 
 enum WeekDay {

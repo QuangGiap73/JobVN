@@ -19,6 +19,18 @@ class SeekerProfileRepositoryImpl implements SeekerProfileRepository {
   }
 
   @override
+  Future<SeekerProfileOverview> updateBasicProfile(
+    BasicProfileUpdate update,
+  ) async {
+    final tokens = await _requireTokens();
+    final json = await _remote.updateBasicProfile(
+      tokens.accessToken,
+      update.toJson(),
+    );
+    return SeekerProfileMapper.overview(json);
+  }
+
+  @override
   Future<SeekerProfileOverview> updateContactInformation(
     ContactInformationUpdate update,
   ) async {

@@ -8,6 +8,11 @@ class SeekerProfileRemoteDataSource {
   Future<Map<String, dynamic>> getOverview(String token) =>
       _client.get('/seeker-profile', token: token);
 
+  Future<Map<String, dynamic>> updateBasicProfile(
+    String token,
+    Map<String, dynamic> data,
+  ) => _client.patch('/seeker-profile', token: token, data: data);
+
   Future<Map<String, dynamic>> updateContactInformation(
     String token,
     Map<String, dynamic> data,

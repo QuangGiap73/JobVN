@@ -9,10 +9,14 @@ import '../../features/auth/presentation/pages/register_page.dart';
 import '../../features/auth/presentation/pages/reset_password_page.dart';
 import '../../features/auth/presentation/pages/role_selection_page.dart';
 import '../../features/auth/presentation/pages/session_gate_page.dart';
+import '../../features/auth/presentation/pages/change_password_page.dart';
 import '../../features/auth/presentation/pages/verify_email_page.dart';
 import '../../features/profiles/presentation/pages/career_stage_page.dart';
 import '../../features/profiles/presentation/pages/availability_page.dart';
 import '../../features/profiles/presentation/pages/contact_information_page.dart';
+import '../../features/profiles/presentation/pages/basic_information_page.dart';
+import '../../features/profiles/presentation/pages/cv_page.dart';
+import '../../features/profiles/presentation/pages/cv_upload_page.dart';
 import '../../features/profiles/presentation/pages/educations_page.dart';
 import '../../features/profiles/presentation/pages/experiences_page.dart';
 import '../../features/profiles/presentation/pages/skills_page.dart';
@@ -39,6 +43,16 @@ final appRouter = GoRouter(
     GoRoute(path: '/verify-email', builder: (_, _) => const VerifyEmailPage()),
     GoRoute(path: '/home', builder: (_, _) => const AuthHomePage()),
     GoRoute(
+      path: '/profile/change-password',
+      pageBuilder: (_, state) =>
+          _profileSlidePage(state: state, child: const ChangePasswordPage()),
+    ),
+    GoRoute(
+      path: '/profile/basic-information',
+      pageBuilder: (_, state) =>
+          _profileSlidePage(state: state, child: const BasicInformationPage()),
+    ),
+    GoRoute(
       path: '/profile/contact-information',
       pageBuilder: (_, state) => _profileSlidePage(
         state: state,
@@ -64,6 +78,16 @@ final appRouter = GoRouter(
       path: '/profile/availability',
       pageBuilder: (_, state) =>
           _profileSlidePage(state: state, child: const AvailabilityPage()),
+    ),
+    GoRoute(
+      path: '/profile/cvs',
+      pageBuilder: (_, state) =>
+          _profileSlidePage(state: state, child: const CvPage()),
+    ),
+    GoRoute(
+      path: '/profile/cvs/upload',
+      pageBuilder: (_, state) =>
+          _profileSlidePage(state: state, child: const CvUploadPage()),
     ),
     GoRoute(
       path: '/onboarding/career-stage',

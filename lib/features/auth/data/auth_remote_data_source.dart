@@ -70,6 +70,23 @@ class AuthRemoteDataSource {
     );
   }
 
+  Future<void> changePassword({
+    required String token,
+    required String currentPassword,
+    required String newPassword,
+    required String confirmPassword,
+  }) async {
+    await _client.post(
+      '/auth/password/change',
+      token: token,
+      data: {
+        'currentPassword': currentPassword,
+        'newPassword': newPassword,
+        'confirmPassword': confirmPassword,
+      },
+    );
+  }
+
   Future<Account> me(String token) async =>
       AuthMapper.account(await _client.get('/auth/me', token: token));
 

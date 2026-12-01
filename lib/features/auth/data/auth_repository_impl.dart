@@ -1,4 +1,5 @@
 import '../../../core/storage/token_storage.dart';
+import '../../../core/error/app_exception.dart';
 import '../domain/auth_models.dart';
 import '../domain/auth_repository.dart';
 import 'auth_remote_data_source.dart';
@@ -60,6 +61,24 @@ class AuthRepositoryImpl implements AuthRepository {
     newPassword: newPassword,
     confirmPassword: confirmPassword,
   );
+
+  @override
+  Future<void> changePassword({
+    required String currentPassword,
+    required String newPassword,
+    required String confirmPassword,
+  }) async {
+    final tokens = await _tokens.read();
+    if (tokens == null) {
+      throw const AppException(message: 'Phiên đăng nhập đã hết hạn.');
+    }
+    await _remote.changePassword(
+      token: tokens.accessToken,
+      currentPassword: currentPassword,
+      newPassword: newPassword,
+      confirmPassword: confirmPassword,
+    );
+  }
 
   @override
   Future<Account?> restoreSession() async {

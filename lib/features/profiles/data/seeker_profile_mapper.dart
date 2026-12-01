@@ -6,6 +6,8 @@ abstract final class SeekerProfileMapper {
         fullName: json['fullName']?.toString() ?? '',
         avatarUrl: _nullableString(json['avatarUrl']),
         area: _nullableString(json['area']),
+        address: _nullableString(json['address']),
+        profileLink: _nullableString(json['profileLink']),
         phone: _nullableString(json['phone']),
         contactEmail: _nullableString(json['contactEmail']),
         zalo: _nullableString(json['zalo']),
