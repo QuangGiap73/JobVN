@@ -1,11 +1,15 @@
+import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 import '../config/api_config.dart';
 import '../error/app_exception.dart';
+import '../storage/token_storage.dart';
 
 class ApiClient {
-  ApiClient({Dio? dio}) : _dio = dio ?? Dio(_options);
+  ApiClient({Dio? dio, TokenStorage? tokenStorage})
+    : _dio = dio ?? Dio(_options),
+      _tokenStorage = tokenStorage;
   static final _options = BaseOptions(
     baseUrl: ApiConfig.baseUrl,
     connectTimeout: const Duration(seconds: 15),
@@ -17,6 +21,8 @@ class ApiClient {
     },
   );
   final Dio _dio;
+  final TokenStorage? _tokenStorage;
+  Future<AuthTokens?>? _refreshInFlight;
 
   Future<Map<String, dynamic>> post(
     String path, {
@@ -24,10 +30,13 @@ class ApiClient {
     String? token,
   }) async {
     try {
-      final response = await _dio.post<Object?>(
-        path,
-        data: data,
-        options: _optionsFor(token),
+      final response = await _withTokenRefresh(
+        token,
+        (effectiveToken) => _dio.post<Object?>(
+          path,
+          data: data,
+          options: _optionsFor(effectiveToken),
+        ),
       );
       return _asMap(response.data);
     } on DioException catch (error) {
@@ -37,9 +46,10 @@ class ApiClient {
 
   Future<Map<String, dynamic>> get(String path, {String? token}) async {
     try {
-      final response = await _dio.get<Object?>(
-        path,
-        options: _optionsFor(token),
+      final response = await _withTokenRefresh(
+        token,
+        (effectiveToken) =>
+            _dio.get<Object?>(path, options: _optionsFor(effectiveToken)),
       );
       return _asMap(response.data);
     } on DioException catch (error) {
@@ -53,10 +63,13 @@ class ApiClient {
     String? token,
   }) async {
     try {
-      final response = await _dio.patch<Object?>(
-        path,
-        data: data,
-        options: _optionsFor(token),
+      final response = await _withTokenRefresh(
+        token,
+        (effectiveToken) => _dio.patch<Object?>(
+          path,
+          data: data,
+          options: _optionsFor(effectiveToken),
+        ),
       );
       return _asMap(response.data);
     } on DioException catch (error) {
@@ -70,10 +83,13 @@ class ApiClient {
     String? token,
   }) async {
     try {
-      final response = await _dio.put<Object?>(
-        path,
-        data: data,
-        options: _optionsFor(token),
+      final response = await _withTokenRefresh(
+        token,
+        (effectiveToken) => _dio.put<Object?>(
+          path,
+          data: data,
+          options: _optionsFor(effectiveToken),
+        ),
       );
       return _asMap(response.data);
     } on DioException catch (error) {
@@ -83,7 +99,11 @@ class ApiClient {
 
   Future<void> delete(String path, {String? token}) async {
     try {
-      await _dio.delete<Object?>(path, options: _optionsFor(token));
+      await _withTokenRefresh(
+        token,
+        (effectiveToken) =>
+            _dio.delete<Object?>(path, options: _optionsFor(effectiveToken)),
+      );
     } on DioException catch (error) {
       throw _mapError(error);
     }
@@ -110,6 +130,81 @@ class ApiClient {
   Options? _optionsFor(String? token) => token == null
       ? null
       : Options(headers: {'Authorization': 'Bearer $token'});
+
+  Future<Response<T>> _withTokenRefresh<T>(
+    String? token,
+    Future<Response<T>> Function(String? token) request,
+  ) async {
+    try {
+      return await request(token);
+    } on DioException catch (error) {
+      if (token == null ||
+          error.response?.statusCode != 401 ||
+          _tokenStorage == null) {
+        rethrow;
+      }
+
+      final latest = await _tokenStorage.read();
+      if (latest == null) rethrow;
+
+      // Another request may already have rotated the token. In that case no
+      // additional refresh is needed; retry immediately with the latest one.
+      if (latest.accessToken != token) {
+        return request(latest.accessToken);
+      }
+
+      final refreshed = await _refreshTokens();
+      if (refreshed == null) rethrow;
+      return request(refreshed.accessToken);
+    }
+  }
+
+  Future<AuthTokens?> _refreshTokens() {
+    final pending = _refreshInFlight;
+    if (pending != null) return pending;
+
+    final completer = Completer<AuthTokens?>();
+    _refreshInFlight = completer.future;
+    _performRefresh().then(
+      completer.complete,
+      onError: completer.completeError,
+    );
+    return completer.future.whenComplete(() {
+      _refreshInFlight = null;
+    });
+  }
+
+  Future<AuthTokens?> _performRefresh() async {
+    final stored = await _tokenStorage?.read();
+    if (stored == null) return null;
+
+    try {
+      final response = await _dio.post<Object?>(
+        '/auth/refresh',
+        data: {'refreshToken': stored.refreshToken},
+      );
+      final result = _asMap(response.data);
+      final accessToken = result['accessToken']?.toString();
+      final refreshToken = result['refreshToken']?.toString();
+      if (accessToken == null || refreshToken == null) return null;
+
+      final tokens = AuthTokens(
+        accessToken: accessToken,
+        refreshToken: refreshToken,
+      );
+      await _tokenStorage?.save(tokens);
+      return tokens;
+    } on DioException catch (error) {
+      // Only an explicitly invalid/revoked refresh token ends the local
+      // session. Temporary network and server errors keep the stored session.
+      final statusCode = error.response?.statusCode;
+      if (statusCode == 401 || statusCode == 403) {
+        await _tokenStorage?.clear();
+      }
+      return null;
+    }
+  }
+
   Map<String, dynamic> _asMap(Object? data) {
     if (data == null || data == '') return const {};
     if (data is Map) return Map<String, dynamic>.from(data);

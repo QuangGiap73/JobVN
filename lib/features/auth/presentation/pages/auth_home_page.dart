@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../shared/widgets/app_bottom_navigation.dart';
 import '../../../../shared/widgets/app_tab_background.dart';
 import '../../../profiles/presentation/pages/seeker_profile_page.dart';
+import '../../../home/presentation/pages/seeker_home_page.dart';
+import '../../../saved_jobs/presentation/pages/saved_jobs_page.dart';
 import '../../domain/auth_models.dart';
 import '../providers/auth_providers.dart';
 
@@ -24,6 +26,10 @@ class _AuthHomePageState extends ConsumerState<AuthHomePage> {
       extendBody: true,
       body: AppTabBackground(
         child: switch (_currentTab) {
+          0 when account?.role == AccountRole.jobSeeker =>
+            const SeekerHomePage(),
+          1 when account?.role == AccountRole.jobSeeker =>
+            const SavedJobsPage(),
           4 when account?.role == AccountRole.jobSeeker =>
             const SeekerProfilePage(),
           _ => _TabPlaceholder(

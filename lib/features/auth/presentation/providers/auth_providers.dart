@@ -9,8 +9,10 @@ import '../../domain/auth_repository.dart';
 import '../auth_validators.dart';
 import '../state/auth_states.dart';
 
-final apiClientProvider = Provider<ApiClient>((ref) => ApiClient());
 final tokenStorageProvider = Provider<TokenStorage>((ref) => TokenStorage());
+final apiClientProvider = Provider<ApiClient>(
+  (ref) => ApiClient(tokenStorage: ref.watch(tokenStorageProvider)),
+);
 final authRepositoryProvider = Provider<AuthRepository>(
   (ref) => AuthRepositoryImpl(
     AuthRemoteDataSource(ref.watch(apiClientProvider)),

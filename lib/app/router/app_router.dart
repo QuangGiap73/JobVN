@@ -20,6 +20,7 @@ import '../../features/profiles/presentation/pages/cv_upload_page.dart';
 import '../../features/profiles/presentation/pages/educations_page.dart';
 import '../../features/profiles/presentation/pages/experiences_page.dart';
 import '../../features/profiles/presentation/pages/skills_page.dart';
+import '../../features/jobs/presentation/pages/job_detail_page.dart';
 
 final appRouter = GoRouter(
   initialLocation: '/',
@@ -42,6 +43,13 @@ final appRouter = GoRouter(
     GoRoute(path: '/register', builder: (_, _) => const RegisterPage()),
     GoRoute(path: '/verify-email', builder: (_, _) => const VerifyEmailPage()),
     GoRoute(path: '/home', builder: (_, _) => const AuthHomePage()),
+    GoRoute(
+      path: '/jobs/:id',
+      pageBuilder: (_, state) => _profileSlidePage(
+        state: state,
+        child: JobDetailPage(jobId: state.pathParameters['id']!),
+      ),
+    ),
     GoRoute(
       path: '/profile/change-password',
       pageBuilder: (_, state) =>
