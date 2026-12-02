@@ -20,6 +20,7 @@ import '../../features/profiles/presentation/pages/cv_upload_page.dart';
 import '../../features/profiles/presentation/pages/educations_page.dart';
 import '../../features/profiles/presentation/pages/experiences_page.dart';
 import '../../features/profiles/presentation/pages/skills_page.dart';
+import '../../features/applications/presentation/pages/apply_job_page.dart';
 import '../../features/jobs/presentation/pages/job_detail_page.dart';
 
 final appRouter = GoRouter(
@@ -48,6 +49,13 @@ final appRouter = GoRouter(
       pageBuilder: (_, state) => _profileSlidePage(
         state: state,
         child: JobDetailPage(jobId: state.pathParameters['id']!),
+      ),
+    ),
+    GoRoute(
+      path: '/jobs/:id/apply',
+      pageBuilder: (_, state) => _profileSlidePage(
+        state: state,
+        child: ApplyJobPage(jobId: state.pathParameters['id']!),
       ),
     ),
     GoRoute(

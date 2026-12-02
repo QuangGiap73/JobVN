@@ -11,7 +11,13 @@ class AppTabBackground extends StatelessWidget {
   Widget build(BuildContext context) => Stack(
     fit: StackFit.expand,
     children: [
-      Image.asset(assetPath, fit: BoxFit.cover, alignment: Alignment.topCenter),
+      RepaintBoundary(
+        child: Image.asset(
+          assetPath,
+          fit: BoxFit.cover,
+          alignment: Alignment.topCenter,
+        ),
+      ),
       child,
     ],
   );

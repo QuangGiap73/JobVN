@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../shared/widgets/app_tab_background.dart';
+import '../../../applications/presentation/widgets/application_success_dialog.dart';
 import '../../../saved_jobs/presentation/providers/saved_jobs_provider.dart';
 import '../../domain/job_detail.dart';
 import '../providers/job_detail_provider.dart';
@@ -26,12 +28,20 @@ class _JobDetailPageState extends ConsumerState<JobDetailPage> {
       body: AppTabBackground(
         child: SafeArea(
           bottom: false,
-          child: detail.when(
-            loading: () => const _DetailLoading(),
-            error: (_, _) => _DetailError(
-              onRetry: () => ref.invalidate(jobDetailProvider(widget.jobId)),
-            ),
-            data: (job) => _DetailContent(job: job),
+          child: Column(
+            children: [
+              const _DetailHeader(),
+              Expanded(
+                child: detail.when(
+                  loading: () => const _DetailLoading(),
+                  error: (_, _) => _DetailError(
+                    onRetry: () =>
+                        ref.invalidate(jobDetailProvider(widget.jobId)),
+                  ),
+                  data: (job) => _DetailContent(job: job),
+                ),
+              ),
+            ],
           ),
         ),
       ),
@@ -73,17 +83,25 @@ class _JobDetailPageState extends ConsumerState<JobDetailPage> {
     }
   }
 
-  void _apply(JobDetail job) {
+  Future<void> _apply(JobDetail job) async {
+    final canApply = job.acceptingApplications && job.viewer?.canApply != false;
+    if (canApply) {
+      final action = await context.push<ApplySuccessAction>(
+        '/jobs/${job.id}/apply',
+      );
+      if (action == ApplySuccessAction.viewApplication && mounted) {
+        _message('Màn chi tiết đơn ứng tuyển sẽ được triển khai tiếp.');
+      }
+      return;
+    }
     if (job.viewer?.latestApplicationId != null) {
       _message('Màn chi tiết đơn ứng tuyển sẽ được triển khai tiếp.');
-    } else if (!job.acceptingApplications || job.viewer?.canApply == false) {
+    } else {
       _message(switch (job.viewer?.blocker) {
         'ALREADY_APPLIED' => 'Bạn đã ứng tuyển công việc này.',
         'ATTEMPTS_EXHAUSTED' => 'Bạn đã hết lượt ứng tuyển công việc này.',
         _ => 'Công việc hiện không còn nhận hồ sơ.',
       });
-    } else {
-      _message('Luồng gửi hồ sơ ứng tuyển sẽ được triển khai tiếp.');
     }
   }
 
@@ -106,37 +124,9 @@ class _DetailContent extends StatelessWidget {
     ),
     slivers: [
       SliverPadding(
-        padding: const EdgeInsets.fromLTRB(10, 14, 10, 112),
+        padding: const EdgeInsets.fromLTRB(10, 0, 10, 112),
         sliver: SliverList.list(
           children: [
-            Row(
-              children: [
-                SizedBox(
-                  width: 20,
-                  height: 34,
-                  child: InkWell(
-                    onTap: () => Navigator.of(context).pop(),
-                    borderRadius: BorderRadius.circular(10),
-                    child: const Align(
-                      alignment: Alignment.centerLeft,
-                      child: Icon(Icons.chevron_left_rounded, size: 28),
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 1),
-                const Text(
-                  'Chi tiết công việc',
-                  style: TextStyle(
-                    fontFamily: 'Inter',
-                    fontSize: 22,
-                    height: 1.2,
-                    fontWeight: FontWeight.w700,
-                    color: detailText,
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 10),
             RepaintBoundary(child: JobDetailOverview(job: job)),
             if (job.imageUrls.isNotEmpty) ...[
               const SizedBox(height: 12),
@@ -304,10 +294,10 @@ class _DetailBottomBar extends StatelessWidget {
                     ),
                   ),
                   child: Text(
-                    hasApplication
+                    enabled
+                        ? (hasApplication ? 'Ứng tuyển lại' : 'Ứng tuyển ngay')
+                        : hasApplication
                         ? 'Xem đơn ứng tuyển'
-                        : enabled
-                        ? 'Ứng tuyển ngay'
                         : 'Đã ngừng nhận hồ sơ',
                     style: const TextStyle(
                       fontFamily: 'Inter',
@@ -323,6 +313,42 @@ class _DetailBottomBar extends StatelessWidget {
       ),
     );
   }
+}
+
+class _DetailHeader extends StatelessWidget {
+  const _DetailHeader();
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.fromLTRB(10, 14, 16, 10),
+    child: Row(
+      children: [
+        SizedBox(
+          width: 20,
+          height: 34,
+          child: InkWell(
+            onTap: () => Navigator.of(context).pop(),
+            borderRadius: BorderRadius.circular(10),
+            child: const Align(
+              alignment: Alignment.centerLeft,
+              child: Icon(Icons.chevron_left_rounded, size: 28),
+            ),
+          ),
+        ),
+        const SizedBox(width: 1),
+        const Text(
+          'Chi tiết công việc',
+          style: TextStyle(
+            fontFamily: 'Inter',
+            fontSize: 22,
+            height: 1.2,
+            fontWeight: FontWeight.w700,
+            color: detailText,
+          ),
+        ),
+      ],
+    ),
+  );
 }
 
 class _DetailLoading extends StatelessWidget {
