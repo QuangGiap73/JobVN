@@ -5,6 +5,7 @@ import '../../../../shared/widgets/app_tab_background.dart';
 import '../../../profiles/presentation/pages/seeker_profile_page.dart';
 import '../../../home/presentation/pages/seeker_home_page.dart';
 import '../../../saved_jobs/presentation/pages/saved_jobs_page.dart';
+import '../../../applications/presentation/pages/my_applications_page.dart';
 import '../../domain/auth_models.dart';
 import '../providers/auth_providers.dart';
 
@@ -30,6 +31,8 @@ class _AuthHomePageState extends ConsumerState<AuthHomePage> {
             const SeekerHomePage(),
           1 when account?.role == AccountRole.jobSeeker =>
             const SavedJobsPage(),
+          3 when account?.role == AccountRole.jobSeeker =>
+            const MyApplicationsPage(),
           4 when account?.role == AccountRole.jobSeeker =>
             const SeekerProfilePage(),
           _ => _TabPlaceholder(

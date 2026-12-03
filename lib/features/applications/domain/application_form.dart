@@ -92,7 +92,8 @@ class SubmitApplicationInput {
       'experiences': experiences,
       'educations': educations,
       'availability': availability,
-      if (trimmedIntro != null && trimmedIntro.isNotEmpty) 'intro': trimmedIntro,
+      if (trimmedIntro != null && trimmedIntro.isNotEmpty)
+        'intro': trimmedIntro,
       if (cvId != null && cvId!.isNotEmpty) 'cvId': cvId,
       'consent': consent,
       'jobId': jobId,

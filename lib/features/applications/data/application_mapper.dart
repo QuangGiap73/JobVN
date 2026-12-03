@@ -43,6 +43,7 @@ abstract final class ApplicationMapper {
     final text = '$value'.trim();
     return text.isEmpty ? null : text;
   }
+
   static int _integer(Object? value, {required int fallback}) =>
       value is num ? value.toInt() : int.tryParse('$value') ?? fallback;
 }

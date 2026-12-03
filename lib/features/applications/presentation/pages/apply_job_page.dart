@@ -139,8 +139,9 @@ class _ApplyJobPageState extends ConsumerState<ApplyJobPage> {
                                   hintText: 'Nhập họ và tên',
                                   textCapitalization: TextCapitalization.words,
                                   errorText: applyState.fullNameError,
-                                  onChanged: (_) =>
-                                      controller.clearFieldError(fullName: true),
+                                  onChanged: (_) => controller.clearFieldError(
+                                    fullName: true,
+                                  ),
                                 ),
                                 const SizedBox(height: 12),
                                 ApplyLabeledTextField(
@@ -193,7 +194,9 @@ class _ApplyJobPageState extends ConsumerState<ApplyJobPage> {
                                         'Viết giới thiệu ngắn gọn về bản thân và nêu rõ mong muốn, lý do làm việc',
                                     hintMaxLines: 3,
                                     filled: true,
-                                    fillColor: Colors.white.withValues(alpha: .88),
+                                    fillColor: Colors.white.withValues(
+                                      alpha: .88,
+                                    ),
                                     constraints: const BoxConstraints(
                                       minHeight: 108,
                                     ),
@@ -250,7 +253,8 @@ class _ApplyJobPageState extends ConsumerState<ApplyJobPage> {
                                   onModeChanged: (mode) {
                                     controller.setCvSourceMode(mode);
                                     if (mode == CvSourceMode.existingCv &&
-                                        applyState.selectedExistingCvId == null &&
+                                        applyState.selectedExistingCvId ==
+                                            null &&
                                         savedCvs.isNotEmpty) {
                                       controller.selectExistingCv(
                                         savedCvs.first.id,

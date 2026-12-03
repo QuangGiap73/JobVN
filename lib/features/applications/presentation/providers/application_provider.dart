@@ -13,7 +13,7 @@ final applicationRepositoryProvider = Provider<ApplicationRepository>(
   ),
 );
 
-final applicationFormProvider =
-    FutureProvider.autoDispose.family<ApplicationFormData, String>(
+final applicationFormProvider = FutureProvider.autoDispose
+    .family<ApplicationFormData, String>(
       (ref, jobId) => ref.read(applicationRepositoryProvider).getForm(jobId),
     );

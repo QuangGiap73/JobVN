@@ -10,11 +10,10 @@ import '../../../profiles/presentation/providers/cv_provider.dart';
 import '../../domain/application_form.dart';
 import '../state/apply_job_state.dart';
 import 'application_provider.dart';
+import 'my_applications_provider.dart';
 
-final applyJobControllerProvider =
-    NotifierProvider.autoDispose.family<ApplyJobController, ApplyJobState, String>(
-      ApplyJobController.new,
-    );
+final applyJobControllerProvider = NotifierProvider.autoDispose
+    .family<ApplyJobController, ApplyJobState, String>(ApplyJobController.new);
 
 class ApplyJobController extends Notifier<ApplyJobState> {
   ApplyJobController(this.jobId);
@@ -141,7 +140,8 @@ class ApplyJobController extends Notifier<ApplyJobState> {
         emailError: emailError,
         introError: introError,
         consentError: consentError,
-        errorMessage: consentError ?? 'Vui lòng kiểm tra lại thông tin đã nhập.',
+        errorMessage:
+            consentError ?? 'Vui lòng kiểm tra lại thông tin đã nhập.',
       );
       return false;
     }
@@ -210,6 +210,7 @@ class ApplyJobController extends Notifier<ApplyJobState> {
 
       ref.invalidate(jobDetailProvider(jobId));
       ref.invalidate(applicationFormProvider(jobId));
+      ref.invalidate(myApplicationsControllerProvider);
       state = state.copyWith(
         status: ApplyJobStatus.success,
         submittedApplicationId: applicationId,
@@ -242,8 +243,19 @@ class ApplyJobController extends Notifier<ApplyJobState> {
   }
 
   static String _newSubmissionKey() {
-    final now = DateTime.now().microsecondsSinceEpoch.toRadixString(16);
-    final rand = Random.secure().nextInt(0xFFFFFF).toRadixString(16).padLeft(6, '0');
-    return 'app-$now-$rand';
+    final random = Random.secure();
+    final bytes = List<int>.generate(16, (_) => random.nextInt(256));
+
+    // RFC 4122 UUID v4. Backend validates submissionKey as a UUID.
+    bytes[6] = (bytes[6] & 0x0F) | 0x40;
+    bytes[8] = (bytes[8] & 0x3F) | 0x80;
+    final hex = bytes
+        .map((byte) => byte.toRadixString(16).padLeft(2, '0'))
+        .join();
+    return '${hex.substring(0, 8)}-'
+        '${hex.substring(8, 12)}-'
+        '${hex.substring(12, 16)}-'
+        '${hex.substring(16, 20)}-'
+        '${hex.substring(20)}';
   }
 }

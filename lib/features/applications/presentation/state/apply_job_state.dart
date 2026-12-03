@@ -96,7 +96,9 @@ class ApplyJobState {
         : selectedExistingCvId ?? this.selectedExistingCvId,
     uploadProgress: uploadProgress ?? this.uploadProgress,
     consent: consent ?? this.consent,
-    fullNameError: clearFieldErrors ? null : fullNameError ?? this.fullNameError,
+    fullNameError: clearFieldErrors
+        ? null
+        : fullNameError ?? this.fullNameError,
     phoneError: clearFieldErrors ? null : phoneError ?? this.phoneError,
     emailError: clearFieldErrors ? null : emailError ?? this.emailError,
     introError: clearFieldErrors ? null : introError ?? this.introError,

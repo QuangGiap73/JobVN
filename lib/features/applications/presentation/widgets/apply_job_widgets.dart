@@ -333,94 +333,94 @@ class _ApplyDashedUploadBox extends StatelessWidget {
           radius: 16,
         ),
         child: Container(
-        width: double.infinity,
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Icon(Icons.ios_share_rounded, size: 36, color: applyPurple),
-            const SizedBox(height: 8),
-            if (fileName == null) ...[
-              const Text(
-                'Nhấn để tải lên',
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontFamily: 'Inter',
-                  fontSize: 15,
-                  fontWeight: FontWeight.w600,
-                  color: applyText,
-                ),
-              ),
-              const SizedBox(height: 4),
-              const Text(
-                'Hỗ trợ định dạng .doc, .docx, pdf có kích thước dưới 5MB',
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontFamily: 'Inter',
-                  fontSize: 12.5,
-                  height: 1.3,
-                  color: Color(0x991A1A1A),
-                ),
-              ),
-            ] else ...[
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Flexible(
-                    child: Text(
-                      fileName!,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontFamily: 'Inter',
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
-                        color: applyText,
-                      ),
-                    ),
+          width: double.infinity,
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(Icons.ios_share_rounded, size: 36, color: applyPurple),
+              const SizedBox(height: 8),
+              if (fileName == null) ...[
+                const Text(
+                  'Nhấn để tải lên',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontFamily: 'Inter',
+                    fontSize: 15,
+                    fontWeight: FontWeight.w600,
+                    color: applyText,
                   ),
-                  if (onClear != null) ...[
-                    const SizedBox(width: 6),
-                    InkWell(
-                      onTap: onClear,
-                      borderRadius: BorderRadius.circular(12),
-                      child: const Padding(
-                        padding: EdgeInsets.all(2),
-                        child: Icon(
-                          Icons.close_rounded,
-                          size: 18,
-                          color: Color(0x991A1A1A),
-                        ),
-                      ),
-                    ),
-                  ],
-                ],
-              ),
-              if (fileSizeBytes != null) ...[
+                ),
                 const SizedBox(height: 4),
-                Text(
-                  '${_formatBytes(fileSizeBytes!)} • Nhấn để chọn file khác',
-                  style: const TextStyle(
+                const Text(
+                  'Hỗ trợ định dạng .doc, .docx, pdf có kích thước dưới 5MB',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
                     fontFamily: 'Inter',
                     fontSize: 12.5,
+                    height: 1.3,
                     color: Color(0x991A1A1A),
                   ),
                 ),
-              ],
-              if (isUploading) ...[
-                const SizedBox(height: 10),
-                LinearProgressIndicator(
-                  value: uploadProgress,
-                  color: applyPurple,
-                  backgroundColor: const Color(0x1A6155F5),
+              ] else ...[
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Flexible(
+                      child: Text(
+                        fileName!,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontFamily: 'Inter',
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                          color: applyText,
+                        ),
+                      ),
+                    ),
+                    if (onClear != null) ...[
+                      const SizedBox(width: 6),
+                      InkWell(
+                        onTap: onClear,
+                        borderRadius: BorderRadius.circular(12),
+                        child: const Padding(
+                          padding: EdgeInsets.all(2),
+                          child: Icon(
+                            Icons.close_rounded,
+                            size: 18,
+                            color: Color(0x991A1A1A),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ],
                 ),
+                if (fileSizeBytes != null) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    '${_formatBytes(fileSizeBytes!)} • Nhấn để chọn file khác',
+                    style: const TextStyle(
+                      fontFamily: 'Inter',
+                      fontSize: 12.5,
+                      color: Color(0x991A1A1A),
+                    ),
+                  ),
+                ],
+                if (isUploading) ...[
+                  const SizedBox(height: 10),
+                  LinearProgressIndicator(
+                    value: uploadProgress,
+                    color: applyPurple,
+                    backgroundColor: const Color(0x1A6155F5),
+                  ),
+                ],
               ],
             ],
-          ],
+          ),
         ),
       ),
     ),
-  ),
   );
 
   static String _formatBytes(int bytes) {
@@ -476,7 +476,11 @@ class _ExistingCvTile extends StatelessWidget {
             ),
           ),
           if (selected)
-            const Icon(Icons.check_circle_rounded, size: 18, color: applyPurple),
+            const Icon(
+              Icons.check_circle_rounded,
+              size: 18,
+              color: applyPurple,
+            ),
         ],
       ),
     ),
@@ -541,122 +545,122 @@ class _ApplyBottomBarState extends State<ApplyBottomBar> {
       child: SafeArea(
         top: false,
         child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SizedBox(
-                width: 24,
-                height: 24,
-                child: Checkbox(
-                  value: widget.consent,
-                  activeColor: applyPurple,
-                  side: BorderSide(
-                    color: widget.consentError != null
-                        ? applyErrorRed
-                        : const Color(0x661A1A1A),
-                    width: 1.5,
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(
+                  width: 24,
+                  height: 24,
+                  child: Checkbox(
+                    value: widget.consent,
+                    activeColor: applyPurple,
+                    side: BorderSide(
+                      color: widget.consentError != null
+                          ? applyErrorRed
+                          : const Color(0x661A1A1A),
+                      width: 1.5,
+                    ),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(5),
+                    ),
+                    onChanged: widget.isBusy
+                        ? null
+                        : (value) => widget.onToggleConsent(value ?? false),
                   ),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(5),
-                  ),
-                  onChanged: widget.isBusy
-                      ? null
-                      : (value) => widget.onToggleConsent(value ?? false),
                 ),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text.rich(
-                  TextSpan(
-                    text: 'Tôi đã đọc và đồng ý với ',
-                    children: [
-                      TextSpan(
-                        text: 'Thỏa thuận sử dụng dữ liệu cá nhân',
-                        recognizer: _agreementRecognizer,
-                        style: const TextStyle(
-                          color: applyPurple,
-                          fontWeight: FontWeight.w500,
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text.rich(
+                    TextSpan(
+                      text: 'Tôi đã đọc và đồng ý với ',
+                      children: [
+                        TextSpan(
+                          text: 'Thỏa thuận sử dụng dữ liệu cá nhân',
+                          recognizer: _agreementRecognizer,
+                          style: const TextStyle(
+                            color: applyPurple,
+                            fontWeight: FontWeight.w500,
+                          ),
                         ),
-                      ),
-                      const TextSpan(text: ' giữa tôi và nhà tuyển dụng.'),
-                    ],
+                        const TextSpan(text: ' giữa tôi và nhà tuyển dụng.'),
+                      ],
+                    ),
+                    style: const TextStyle(
+                      fontFamily: 'Inter',
+                      fontSize: 13,
+                      height: 1.35,
+                      color: Color(0xCC1A1A1A),
+                    ),
                   ),
-                  style: const TextStyle(
-                    fontFamily: 'Inter',
-                    fontSize: 13,
-                    height: 1.35,
-                    color: Color(0xCC1A1A1A),
-                  ),
+                ),
+              ],
+            ),
+            if (widget.consentError != null) ...[
+              const SizedBox(height: 4),
+              Text(
+                widget.consentError!,
+                style: const TextStyle(
+                  fontFamily: 'Inter',
+                  fontSize: 12,
+                  color: applyErrorRed,
                 ),
               ),
             ],
-          ),
-          if (widget.consentError != null) ...[
-            const SizedBox(height: 4),
-            Text(
-              widget.consentError!,
-              style: const TextStyle(
-                fontFamily: 'Inter',
-                fontSize: 12,
-                color: applyErrorRed,
+            const SizedBox(height: 12),
+            SizedBox(
+              width: double.infinity,
+              height: 48,
+              child: FilledButton(
+                onPressed: widget.isBusy ? null : widget.onSubmit,
+                style: FilledButton.styleFrom(
+                  backgroundColor: applyPurple,
+                  disabledBackgroundColor: const Color(0x996155F5),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                ),
+                child: widget.isBusy
+                    ? Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          const SizedBox(
+                            width: 18,
+                            height: 18,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: Colors.white,
+                            ),
+                          ),
+                          const SizedBox(width: 10),
+                          Text(
+                            widget.statusLabel,
+                            style: const TextStyle(
+                              fontFamily: 'Inter',
+                              fontSize: 15,
+                              fontWeight: FontWeight.w600,
+                              color: Colors.white,
+                            ),
+                          ),
+                        ],
+                      )
+                    : const Text(
+                        'Ứng tuyển',
+                        style: TextStyle(
+                          fontFamily: 'Inter',
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                          color: Colors.white,
+                        ),
+                      ),
               ),
             ),
           ],
-          const SizedBox(height: 12),
-          SizedBox(
-            width: double.infinity,
-            height: 48,
-            child: FilledButton(
-              onPressed: widget.isBusy ? null : widget.onSubmit,
-              style: FilledButton.styleFrom(
-                backgroundColor: applyPurple,
-                disabledBackgroundColor: const Color(0x996155F5),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
-                ),
-              ),
-              child: widget.isBusy
-                  ? Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        const SizedBox(
-                          width: 18,
-                          height: 18,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                            color: Colors.white,
-                          ),
-                        ),
-                        const SizedBox(width: 10),
-                        Text(
-                          widget.statusLabel,
-                          style: const TextStyle(
-                            fontFamily: 'Inter',
-                            fontSize: 15,
-                            fontWeight: FontWeight.w600,
-                            color: Colors.white,
-                          ),
-                        ),
-                      ],
-                    )
-                  : const Text(
-                      'Ứng tuyển',
-                      style: TextStyle(
-                        fontFamily: 'Inter',
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
-                        color: Colors.white,
-                      ),
-                    ),
-            ),
-          ),
-        ],
+        ),
       ),
     ),
-  ),
   );
 }
 

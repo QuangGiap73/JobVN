@@ -506,10 +506,18 @@ String _salary(JobDetail job) {
 }
 
 String _shortLocation(JobDetail job) {
+  final ward = job.wardName?.trim().replaceFirst(
+    RegExp(r'^(phường|xã|thị trấn)\s+', caseSensitive: false),
+    '',
+  );
+  final province = job.provinceName?.trim().replaceFirst(
+    RegExp(r'^(thành phố|tỉnh)\s+', caseSensitive: false),
+    '',
+  );
   final parts = [
-    job.wardName,
-    job.provinceName,
-  ].whereType<String>().where((item) => item.trim().isNotEmpty).toList();
+    ward,
+    province,
+  ].whereType<String>().where((item) => item.isNotEmpty).toList();
   final place = parts.isEmpty ? 'Chưa cập nhật địa điểm' : parts.join(', ');
   return job.distanceKm == null ? place : '$place • ${job.distanceKm} km';
 }
