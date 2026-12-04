@@ -72,35 +72,50 @@ class HomeWelcomeHeader extends StatelessWidget {
       const SizedBox(height: 15),
       SizedBox(
         width: 329,
-        height: 29,
-        child: ShaderMask(
-          blendMode: BlendMode.srcIn,
-          shaderCallback: (bounds) => const LinearGradient(
-            begin: Alignment.centerLeft,
-            end: Alignment.centerRight,
-            colors: [
-              Color(0xFF6155F5),
-              Color(0xFFB44AEF),
-              Color(0xFFFF4848),
-              Color(0xFFFF7448),
-            ],
-            stops: [0, 0.4, 0.72, 1],
-          ).createShader(bounds),
-          child: const Align(
-            alignment: Alignment.centerLeft,
-            child: Text(
-              'Sẵn sàng? Ứng tuyển nhanh',
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontFamily: 'Inter',
-                fontSize: 24,
-                height: 1,
-                fontWeight: FontWeight.w700,
-                letterSpacing: 0,
-                color: Colors.white,
+        height: 34,
+        child: Align(
+          alignment: Alignment.centerLeft,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Text(
+                'Sẵn sàng?',
+                maxLines: 1,
+                style: TextStyle(
+                  fontFamily: 'Inter',
+                  fontSize: 24,
+                  height: 1.2,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: 0,
+                  color: Color(0xFF6155F5),
+                ),
               ),
-            ),
+              ShaderMask(
+                blendMode: BlendMode.srcIn,
+                shaderCallback: (bounds) => const LinearGradient(
+                  begin: Alignment.centerLeft,
+                  end: Alignment.centerRight,
+                  colors: [
+                    Color(0xFFB44AEF),
+                    Color(0xFFFF4848),
+                    Color(0xFFFF7448),
+                  ],
+                  stops: [0, 0.62, 1],
+                ).createShader(bounds),
+                child: const Text(
+                  ' Ứng tuyển nhanh',
+                  maxLines: 1,
+                  style: TextStyle(
+                    fontFamily: 'Inter',
+                    fontSize: 24,
+                    height: 1.2,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 0,
+                    color: Colors.white,
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
       ),

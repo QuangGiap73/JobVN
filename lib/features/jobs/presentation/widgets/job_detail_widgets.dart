@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/theme/app_icons.dart';
 import '../../../home/domain/home_models.dart';
 import '../../domain/job_detail.dart';
 
@@ -51,8 +52,8 @@ class JobDetailOverview extends StatelessWidget {
               ),
               child: Icon(
                 job.viewer?.saved == true
-                    ? Icons.bookmark_rounded
-                    : Icons.bookmark_border_rounded,
+                    ? AppIcons.savedSelected
+                    : AppIcons.saved,
                 size: 21,
                 color: job.viewer?.saved == true
                     ? detailPurple
@@ -95,7 +96,7 @@ class JobDetailOverview extends StatelessWidget {
         const SizedBox(height: 10),
         Row(
           children: [
-            const Icon(Icons.location_on_outlined, size: 16),
+            const Icon(AppIcons.location, size: 16),
             const SizedBox(width: 3),
             Expanded(
               child: Text(

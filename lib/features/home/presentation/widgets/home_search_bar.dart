@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/theme/app_icons.dart';
+
 class HomeSearchBar extends StatelessWidget {
   const HomeSearchBar({
     super.key,
@@ -19,38 +21,37 @@ class HomeSearchBar extends StatelessWidget {
     child: Row(
       children: [
         Expanded(
-          child: Material(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(30),
-            child: InkWell(
-              onTap: onSearchTap,
+          child: SizedBox(
+            height: 50,
+            child: Material(
+              color: Colors.white,
               borderRadius: BorderRadius.circular(30),
-              child: const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                child: Row(
-                  children: [
-                    Icon(
-                      Icons.search_rounded,
-                      size: 24,
-                      color: Color(0x991A1A1A),
-                    ),
-                    SizedBox(width: 8),
-                    Expanded(
-                      child: Text(
-                        'Tìm việc theo vị trí',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontFamily: 'Inter',
-                          fontSize: 16,
-                          height: 1,
-                          fontWeight: FontWeight.w400,
-                          letterSpacing: 0,
-                          color: Color(0x801A1A1A),
+              child: InkWell(
+                onTap: onSearchTap,
+                borderRadius: BorderRadius.circular(30),
+                child: const Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 12),
+                  child: Row(
+                    children: [
+                      Icon(AppIcons.search, size: 24, color: Color(0x991A1A1A)),
+                      SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          'Tìm việc theo vị trí',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontFamily: 'Inter',
+                            fontSize: 16,
+                            height: 1,
+                            fontWeight: FontWeight.w400,
+                            letterSpacing: 0,
+                            color: Color(0x801A1A1A),
+                          ),
                         ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -72,7 +73,7 @@ class HomeSearchBar extends StatelessWidget {
                     customBorder: const CircleBorder(),
                     child: const Center(
                       child: Icon(
-                        Icons.notifications_none_rounded,
+                        AppIcons.notification,
                         size: 24,
                         color: Color(0xFF1A1A1A),
                       ),

@@ -52,6 +52,7 @@ class AuthResult {
     this.refreshToken,
     this.verificationToken,
     this.otpSent = false,
+    this.googleProfile,
   });
   final AuthStatus status;
   final Account? user;
@@ -59,6 +60,37 @@ class AuthResult {
   final String? refreshToken;
   final String? verificationToken;
   final bool otpSent;
+  final GoogleProfile? googleProfile;
+}
+
+class GoogleProfile {
+  const GoogleProfile({required this.email, required this.fullName});
+
+  final String email;
+  final String fullName;
+}
+
+class GoogleRegistrationInput {
+  const GoogleRegistrationInput({
+    required this.idToken,
+    required this.role,
+    required this.fullName,
+    required this.dateOfBirth,
+    required this.acceptTerms,
+  });
+
+  final String idToken;
+  final AccountRole role;
+  final String fullName;
+  final DateTime dateOfBirth;
+  final bool acceptTerms;
+}
+
+class GoogleAuthAttempt {
+  const GoogleAuthAttempt({required this.result, required this.idToken});
+
+  final AuthResult result;
+  final String idToken;
 }
 
 class RegistrationInput {

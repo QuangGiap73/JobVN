@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/theme/app_icons.dart';
 import '../../../../shared/widgets/app_tab_background.dart';
 import '../../../applications/presentation/widgets/application_success_dialog.dart';
 import '../../../saved_jobs/presentation/providers/saved_jobs_provider.dart';
@@ -151,15 +152,19 @@ class _DetailContent extends StatelessWidget {
             JobEmployerSection(
               job: job,
               onTap: () {
-                ScaffoldMessenger.of(context)
-                  ..hideCurrentSnackBar()
-                  ..showSnackBar(
-                    const SnackBar(
-                      content: Text(
-                        'Trang nhà tuyển dụng sẽ được triển khai tiếp.',
+                if (job.employer.id.isEmpty) {
+                  ScaffoldMessenger.of(context)
+                    ..hideCurrentSnackBar()
+                    ..showSnackBar(
+                      const SnackBar(
+                        content: Text(
+                          'Không tìm thấy thông tin nhà tuyển dụng.',
+                        ),
                       ),
-                    ),
-                  );
+                    );
+                  return;
+                }
+                context.push('/employers/${job.employer.id}');
               },
             ),
           ],
@@ -274,8 +279,8 @@ class _DetailBottomBar extends StatelessWidget {
                       )
                     : Icon(
                         job.viewer?.saved == true
-                            ? Icons.bookmark_rounded
-                            : Icons.bookmark_border_rounded,
+                            ? AppIcons.savedSelected
+                            : AppIcons.saved,
                         color: detailPurple,
                       ),
               ),

@@ -2,6 +2,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../../core/theme/app_icons.dart';
+
 class AppBottomNavigation extends StatelessWidget {
   const AppBottomNavigation({
     super.key,
@@ -13,23 +15,15 @@ class AppBottomNavigation extends StatelessWidget {
   final ValueChanged<int> onTap;
 
   static const _items = <_NavigationItemData>[
-    _NavigationItemData(Icons.home_outlined, Icons.home_rounded, 'Khám phá'),
+    _NavigationItemData(AppIcons.explore, AppIcons.exploreSelected, 'Khám phá'),
+    _NavigationItemData(AppIcons.saved, AppIcons.savedSelected, 'Đã lưu'),
+    _NavigationItemData(AppIcons.search, AppIcons.search, ''),
     _NavigationItemData(
-      Icons.bookmark_border_rounded,
-      Icons.bookmark_rounded,
-      'Đã lưu',
-    ),
-    _NavigationItemData(Icons.search_rounded, Icons.search_rounded, ''),
-    _NavigationItemData(
-      Icons.work_outline_rounded,
-      Icons.work_rounded,
+      AppIcons.applications,
+      AppIcons.applicationsSelected,
       'Ứng tuyển',
     ),
-    _NavigationItemData(
-      Icons.person_outline_rounded,
-      Icons.person_rounded,
-      'Cá nhân',
-    ),
+    _NavigationItemData(AppIcons.profile, AppIcons.profileSelected, 'Cá nhân'),
   ];
 
   @override
@@ -194,7 +188,7 @@ class _SearchButton extends StatelessWidget {
           ],
         ),
         alignment: Alignment.center,
-        child: const Icon(Icons.search_rounded, size: 31, color: Colors.white),
+        child: const Icon(AppIcons.search, size: 31, color: Colors.white),
       ),
     ),
   );

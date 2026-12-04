@@ -5,6 +5,55 @@ class NotificationRemoteDataSource {
 
   final ApiClient _client;
 
-  Future<Map<String, dynamic>> getStatus(String token) =>
-      _client.get('/notifications/status', token: token);
+  Map<String, String> _headers(String? accountId) => {
+    if (accountId != null && accountId.isNotEmpty)
+      'X-Notification-Account': accountId,
+  };
+
+  Future<Map<String, dynamic>> getStatus(String token, String? accountId) =>
+      _client.get(
+        '/notifications/status',
+        token: token,
+        headers: _headers(accountId),
+      );
+
+  Future<Map<String, dynamic>> getNotifications({
+    required String token,
+    required String? accountId,
+    required int page,
+    required int limit,
+    required String filter,
+  }) => _client.get(
+    '/notifications',
+    token: token,
+    headers: _headers(accountId),
+    queryParameters: {'page': page, 'limit': limit, 'filter': filter},
+  );
+
+  Future<Map<String, dynamic>> markRead(
+    String token,
+    String? accountId,
+    String id,
+  ) => _client.post(
+    '/notifications/$id/read',
+    token: token,
+    headers: _headers(accountId),
+  );
+
+  Future<Map<String, dynamic>> markAllRead(String token, String? accountId) =>
+      _client.post(
+        '/notifications/read-all',
+        token: token,
+        headers: _headers(accountId),
+      );
+
+  Future<Map<String, dynamic>> getTarget(
+    String token,
+    String? accountId,
+    String id,
+  ) => _client.get(
+    '/notifications/$id/target',
+    token: token,
+    headers: _headers(accountId),
+  );
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import '../../../../shared/widgets/app_bottom_navigation.dart';
 import '../../../../shared/widgets/app_tab_background.dart';
 import '../../../profiles/presentation/pages/seeker_profile_page.dart';
@@ -10,14 +11,22 @@ import '../../domain/auth_models.dart';
 import '../providers/auth_providers.dart';
 
 class AuthHomePage extends ConsumerStatefulWidget {
-  const AuthHomePage({super.key});
+  const AuthHomePage({super.key, this.initialTab = 0});
+
+  final int initialTab;
 
   @override
   ConsumerState<AuthHomePage> createState() => _AuthHomePageState();
 }
 
 class _AuthHomePageState extends ConsumerState<AuthHomePage> {
-  int _currentTab = 0;
+  late int _currentTab;
+
+  @override
+  void initState() {
+    super.initState();
+    _currentTab = widget.initialTab.clamp(0, 4);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -43,7 +52,13 @@ class _AuthHomePageState extends ConsumerState<AuthHomePage> {
       ),
       bottomNavigationBar: AppBottomNavigation(
         currentIndex: _currentTab,
-        onTap: (index) => setState(() => _currentTab = index),
+        onTap: (index) {
+          if (index == 2 && account?.role == AccountRole.jobSeeker) {
+            context.push('/jobs/map');
+            return;
+          }
+          setState(() => _currentTab = index);
+        },
       ),
     );
   }

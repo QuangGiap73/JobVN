@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/theme/app_icons.dart';
+
 class ProfileMenuItemData {
   const ProfileMenuItemData({
     required this.icon,
@@ -93,7 +95,7 @@ class _ProfileMenuTile extends StatelessWidget {
                     ),
                   ),
                   const Icon(
-                    Icons.chevron_right_rounded,
+                    AppIcons.arrowRight,
                     size: 24,
                     color: Color(0xCC1A1A1A),
                   ),

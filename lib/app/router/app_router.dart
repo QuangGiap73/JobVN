@@ -19,11 +19,17 @@ import '../../features/profiles/presentation/pages/cv_page.dart';
 import '../../features/profiles/presentation/pages/cv_upload_page.dart';
 import '../../features/profiles/presentation/pages/educations_page.dart';
 import '../../features/profiles/presentation/pages/experiences_page.dart';
+import '../../features/profiles/presentation/pages/public_employer_page.dart';
 import '../../features/profiles/presentation/pages/skills_page.dart';
 import '../../features/applications/presentation/pages/apply_job_page.dart';
 import '../../features/applications/presentation/pages/application_detail_page.dart';
 import '../../features/applications/presentation/pages/edit_application_page.dart';
 import '../../features/jobs/presentation/pages/job_detail_page.dart';
+import '../../features/saved_jobs/presentation/pages/saved_jobs_filter_page.dart';
+import '../../features/saved_jobs/presentation/state/saved_jobs_state.dart';
+import '../../features/discovery/presentation/pages/job_search_page.dart';
+import '../../features/job_map/presentation/pages/job_map_page.dart';
+import '../../features/notifications/presentation/pages/notifications_page.dart';
 
 final appRouter = GoRouter(
   initialLocation: '/',
@@ -45,7 +51,27 @@ final appRouter = GoRouter(
     GoRoute(path: '/select-role', builder: (_, _) => const RoleSelectionPage()),
     GoRoute(path: '/register', builder: (_, _) => const RegisterPage()),
     GoRoute(path: '/verify-email', builder: (_, _) => const VerifyEmailPage()),
-    GoRoute(path: '/home', builder: (_, _) => const AuthHomePage()),
+    GoRoute(
+      path: '/home',
+      builder: (_, state) => AuthHomePage(
+        initialTab: int.tryParse(state.uri.queryParameters['tab'] ?? '') ?? 0,
+      ),
+    ),
+    GoRoute(
+      path: '/notifications',
+      pageBuilder: (_, state) =>
+          _profileSlidePage(state: state, child: const NotificationsPage()),
+    ),
+    GoRoute(
+      path: '/jobs/search',
+      pageBuilder: (_, state) =>
+          _profileSlidePage(state: state, child: const JobSearchPage()),
+    ),
+    GoRoute(
+      path: '/jobs/map',
+      pageBuilder: (_, state) =>
+          _profileSlidePage(state: state, child: const JobMapPage()),
+    ),
     GoRoute(
       path: '/jobs/:id',
       pageBuilder: (_, state) => _profileSlidePage(
@@ -58,6 +84,13 @@ final appRouter = GoRouter(
       pageBuilder: (_, state) => _profileSlidePage(
         state: state,
         child: ApplyJobPage(jobId: state.pathParameters['id']!),
+      ),
+    ),
+    GoRoute(
+      path: '/employers/:id',
+      pageBuilder: (_, state) => _profileSlidePage(
+        state: state,
+        child: PublicEmployerPage(employerId: state.pathParameters['id']!),
       ),
     ),
     GoRoute(
@@ -74,6 +107,17 @@ final appRouter = GoRouter(
       pageBuilder: (_, state) => _profileSlidePage(
         state: state,
         child: EditApplicationPage(applicationId: state.pathParameters['id']!),
+      ),
+    ),
+    GoRoute(
+      path: '/saved-jobs/filter',
+      pageBuilder: (_, state) => _profileSlidePage(
+        state: state,
+        child: SavedJobsFilterPage(
+          initial: state.extra is SavedJobsFilter
+              ? state.extra! as SavedJobsFilter
+              : const SavedJobsFilter(),
+        ),
       ),
     ),
     GoRoute(

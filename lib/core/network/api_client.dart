@@ -28,6 +28,8 @@ class ApiClient {
     String path, {
     Object? data,
     String? token,
+    Map<String, dynamic>? queryParameters,
+    Map<String, String>? headers,
   }) async {
     try {
       final response = await _withTokenRefresh(
@@ -35,7 +37,8 @@ class ApiClient {
         (effectiveToken) => _dio.post<Object?>(
           path,
           data: data,
-          options: _optionsFor(effectiveToken),
+          queryParameters: queryParameters,
+          options: _optionsFor(effectiveToken, headers),
         ),
       );
       return _asMap(response.data);
@@ -44,14 +47,38 @@ class ApiClient {
     }
   }
 
-  Future<Map<String, dynamic>> get(String path, {String? token}) async {
+  Future<Map<String, dynamic>> get(
+    String path, {
+    String? token,
+    Map<String, dynamic>? queryParameters,
+    Map<String, String>? headers,
+  }) async {
+    try {
+      final response = await _withTokenRefresh(
+        token,
+        (effectiveToken) => _dio.get<Object?>(
+          path,
+          queryParameters: queryParameters,
+          options: _optionsFor(effectiveToken, headers),
+        ),
+      );
+      return _asMap(response.data);
+    } on DioException catch (error) {
+      throw _mapError(error);
+    }
+  }
+
+  Future<List<Map<String, dynamic>>> getList(
+    String path, {
+    String? token,
+  }) async {
     try {
       final response = await _withTokenRefresh(
         token,
         (effectiveToken) =>
             _dio.get<Object?>(path, options: _optionsFor(effectiveToken)),
       );
-      return _asMap(response.data);
+      return _asList(response.data);
     } on DioException catch (error) {
       throw _mapError(error);
     }
@@ -127,9 +154,15 @@ class ApiClient {
     }
   }
 
-  Options? _optionsFor(String? token) => token == null
-      ? null
-      : Options(headers: {'Authorization': 'Bearer $token'});
+  Options? _optionsFor(String? token, [Map<String, String>? headers]) {
+    if (token == null && (headers == null || headers.isEmpty)) return null;
+    return Options(
+      headers: {
+        if (token != null) 'Authorization': 'Bearer $token',
+        ...?headers,
+      },
+    );
+  }
 
   Future<Response<T>> _withTokenRefresh<T>(
     String? token,
@@ -208,6 +241,17 @@ class ApiClient {
   Map<String, dynamic> _asMap(Object? data) {
     if (data == null || data == '') return const {};
     if (data is Map) return Map<String, dynamic>.from(data);
+    throw const AppException(message: 'Phản hồi máy chủ không hợp lệ.');
+  }
+
+  List<Map<String, dynamic>> _asList(Object? data) {
+    if (data == null || data == '') return const [];
+    if (data is List) {
+      return data
+          .whereType<Map>()
+          .map((item) => Map<String, dynamic>.from(item))
+          .toList(growable: false);
+    }
     throw const AppException(message: 'Phản hồi máy chủ không hợp lệ.');
   }
 

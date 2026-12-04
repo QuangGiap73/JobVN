@@ -35,7 +35,7 @@ class RoleSelectionPage extends ConsumerWidget {
     ),
   );
   void _select(BuildContext context, WidgetRef ref, AccountRole role) {
-    ref.read(registerControllerProvider.notifier).roleChanged(role);
+    ref.read(registerControllerProvider.notifier).startEmailRegistration(role);
     context.push('/register');
   }
 }

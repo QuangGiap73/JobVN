@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "729707674126",
+    "project_id": "jobvn-viec-nhanh-quanh-day",
+    "storage_bucket": "jobvn-viec-nhanh-quanh-day.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:729707674126:android:ca53c207e2681b38e45a5f",
+        "android_client_info": {
+          "package_name": "vn.jobvn.job_vn"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "729707674126-2k16opp0ta3gm1fb429i2hptbjckmuqj.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "vn.jobvn.job_vn",
+            "certificate_hash": "79953f54b01d067061a6da462efdbc9b655fec62"
+          }
+        },
+        {
+          "client_id": "729707674126-c7ke466b0ktjuorjbgs3tfns07jvml5d.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA2awAndbDbKi-l8pOmYbrTvDlPZeIZbHA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "729707674126-c7ke466b0ktjuorjbgs3tfns07jvml5d.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

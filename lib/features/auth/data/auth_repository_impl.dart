@@ -27,6 +27,20 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
+  Future<AuthResult> loginWithGoogle(String idToken) async {
+    final result = await _remote.loginWithGoogle(idToken);
+    await _persist(result);
+    return result;
+  }
+
+  @override
+  Future<AuthResult> registerWithGoogle(GoogleRegistrationInput input) async {
+    final result = await _remote.registerWithGoogle(input);
+    await _persist(result);
+    return result;
+  }
+
+  @override
   Future<AuthResult> verifyEmail({
     required String email,
     required String code,

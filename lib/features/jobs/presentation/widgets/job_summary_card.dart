@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/theme/app_icons.dart';
 import '../../../home/domain/home_models.dart';
 
 class JobSummaryCard extends StatelessWidget {
@@ -9,63 +10,65 @@ class JobSummaryCard extends StatelessWidget {
     required this.onTap,
     required this.onSaveTap,
     this.saving = false,
+    this.compact = false,
   });
 
   final JobCard job;
   final VoidCallback onTap;
   final VoidCallback onSaveTap;
   final bool saving;
+  final bool compact;
 
   @override
   Widget build(BuildContext context) => Material(
     color: Colors.white,
-    borderRadius: BorderRadius.circular(20),
+    borderRadius: BorderRadius.circular(compact ? 16 : 20),
     child: InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(20),
+      borderRadius: BorderRadius.circular(compact ? 16 : 20),
       child: Container(
         width: double.infinity,
-        padding: const EdgeInsets.all(12),
+        padding: EdgeInsets.all(compact ? 10 : 12),
         decoration: BoxDecoration(
           border: Border.all(color: const Color(0x1A1A1A1A)),
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(compact ? 16 : 20),
         ),
         child: Column(
           children: [
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _JobLogo(job: job),
-                const SizedBox(width: 10),
+                _JobLogo(job: job, compact: compact),
+                SizedBox(width: compact ? 9 : 10),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
                         job.title,
-                        maxLines: 2,
+                        maxLines: compact ? 1 : 2,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontFamily: 'Inter',
-                          fontSize: 16,
-                          height: 19 / 16,
+                          fontSize: compact ? 14 : 16,
+                          height: compact ? 1.15 : 19 / 16,
                           fontWeight: FontWeight.w600,
                           color: Color(0xFF1A1A1A),
                         ),
                       ),
-                      const SizedBox(height: 4),
+                      SizedBox(height: compact ? 3 : 4),
                       SizedBox(
                         width: double.infinity,
-                        height: 17,
+                        height: compact ? 15 : 17,
                         child: Align(
                           alignment: Alignment.centerLeft,
                           child: Text(
                             _employerName(job),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontFamily: 'Inter',
-                              fontSize: 14,
+                              fontSize: compact ? 12 : 14,
                               height: 1,
                               fontWeight: FontWeight.w500,
                               color: Color(0xB31A1A1A),
@@ -76,26 +79,30 @@ class JobSummaryCard extends StatelessWidget {
                     ],
                   ),
                 ),
-                const SizedBox(width: 10),
+                SizedBox(width: compact ? 6 : 10),
                 _SaveJobButton(
                   saved: job.saved == true,
                   loading: saving,
                   onTap: onSaveTap,
+                  compact: compact,
                 ),
               ],
             ),
-            const SizedBox(height: 10),
+            SizedBox(height: compact ? 8 : 10),
             SizedBox(
-              height: 19,
+              height: compact ? 16 : 19,
               child: Row(
                 children: [
-                  Expanded(flex: 4, child: _JobSalaryText(job: job)),
+                  Expanded(
+                    flex: 4,
+                    child: _JobSalaryText(job: job, compact: compact),
+                  ),
                   const SizedBox(width: 8),
                   Expanded(
                     flex: 2,
                     child: Align(
                       alignment: Alignment.centerRight,
-                      child: _JobLocationText(job: job),
+                      child: _JobLocationText(job: job, compact: compact),
                     ),
                   ),
                 ],
@@ -114,20 +121,21 @@ class JobSummaryCard extends StatelessWidget {
 }
 
 class _JobLogo extends StatelessWidget {
-  const _JobLogo({required this.job});
+  const _JobLogo({required this.job, required this.compact});
 
   final JobCard job;
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
     final url = job.employer.logoUrl;
     return Container(
-      width: 48,
-      height: 48,
+      width: compact ? 38 : 48,
+      height: compact ? 38 : 48,
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(compact ? 9 : 12),
         border: Border.all(color: const Color(0x141A1A1A)),
       ),
       child: url == null || url.trim().isEmpty
@@ -178,9 +186,10 @@ class _LogoFallback extends StatelessWidget {
 }
 
 class _JobSalaryText extends StatelessWidget {
-  const _JobSalaryText({required this.job});
+  const _JobSalaryText({required this.job, required this.compact});
 
   final JobCard job;
+  final bool compact;
 
   @override
   Widget build(BuildContext context) => Align(
@@ -195,17 +204,23 @@ class _JobSalaryText extends StatelessWidget {
               text: _amount(job),
               style: const TextStyle(
                 color: Color(0xFF6155F5),
-                fontWeight: FontWeight.w500,
+                fontWeight: FontWeight.w600,
               ),
             ),
-            TextSpan(text: _unit(job.wageUnit)),
+            TextSpan(
+              text: _unit(job.wageUnit),
+              style: const TextStyle(
+                fontWeight: FontWeight.w500,
+                color: Color(0x991A1A1A),
+              ),
+            ),
           ],
         ),
         maxLines: 1,
         softWrap: false,
-        style: const TextStyle(
+        style: TextStyle(
           fontFamily: 'Inter',
-          fontSize: 16,
+          fontSize: compact ? 13 : 16,
           height: 1,
           fontWeight: FontWeight.w400,
           color: Color(0x991A1A1A),
@@ -217,7 +232,7 @@ class _JobSalaryText extends StatelessWidget {
   static String _amount(JobCard job) {
     if (job.wageAmount != null) return '${_number(job.wageAmount!)}đ';
     if (job.wageMin != null && job.wageMax != null) {
-      return '${_number(job.wageMin!)}–${_number(job.wageMax!)}đ';
+      return '${_number(job.wageMin!)} - ${_number(job.wageMax!)}đ';
     }
     if (job.wageMin != null) return 'Từ ${_number(job.wageMin!)}đ';
     if (job.wageMax != null) return 'Đến ${_number(job.wageMax!)}đ';
@@ -240,9 +255,10 @@ class _JobSalaryText extends StatelessWidget {
 }
 
 class _JobLocationText extends StatelessWidget {
-  const _JobLocationText({required this.job});
+  const _JobLocationText({required this.job, required this.compact});
 
   final JobCard job;
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
@@ -251,10 +267,10 @@ class _JobLocationText extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        const Icon(
-          Icons.location_on_outlined,
-          size: 16,
-          color: Color(0xB31A1A1A),
+        Icon(
+          AppIcons.location,
+          size: compact ? 13 : 16,
+          color: const Color(0xB31A1A1A),
         ),
         const SizedBox(width: 2),
         Flexible(
@@ -262,9 +278,9 @@ class _JobLocationText extends StatelessWidget {
             location,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
+            style: TextStyle(
               fontFamily: 'Inter',
-              fontSize: 16,
+              fontSize: compact ? 12 : 16,
               height: 1,
               fontWeight: FontWeight.w500,
               color: Color(0xB31A1A1A),
@@ -290,16 +306,18 @@ class _SaveJobButton extends StatelessWidget {
     required this.saved,
     required this.loading,
     required this.onTap,
+    required this.compact,
   });
 
   final bool saved;
   final bool loading;
   final VoidCallback onTap;
+  final bool compact;
 
   @override
   Widget build(BuildContext context) => SizedBox(
-    width: 38,
-    height: 38,
+    width: compact ? 30 : 38,
+    height: compact ? 30 : 38,
     child: Material(
       color: saved ? const Color(0x246155F5) : const Color(0x0D1A1A1A),
       shape: const CircleBorder(),
@@ -317,10 +335,8 @@ class _SaveJobButton extends StatelessWidget {
                   ),
                 )
               : Icon(
-                  saved
-                      ? Icons.bookmark_rounded
-                      : Icons.bookmark_border_rounded,
-                  size: 21,
+                  saved ? AppIcons.savedSelected : AppIcons.saved,
+                  size: compact ? 18 : 21,
                   color: saved
                       ? const Color(0xFF6155F5)
                       : const Color(0xB31A1A1A),

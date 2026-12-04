@@ -1,0 +1,4 @@
+{
+  "GOONG_MAPTILES_KEY": "replace-with-your-maptiles-key",
+  "GOONG_STANDARD_STYLE_URL": "https://tiles.goong.io/assets/goong_map_web.json?api_key={key}"
+}

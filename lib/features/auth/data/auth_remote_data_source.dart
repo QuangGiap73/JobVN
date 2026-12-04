@@ -30,6 +30,24 @@ class AuthRemoteDataSource {
         ),
       );
 
+  Future<AuthResult> loginWithGoogle(String idToken) async => AuthMapper.result(
+    await _client.post('/auth/google', data: {'idToken': idToken}),
+  );
+
+  Future<AuthResult> registerWithGoogle(GoogleRegistrationInput input) async =>
+      AuthMapper.result(
+        await _client.post(
+          '/auth/google/register',
+          data: {
+            'idToken': input.idToken,
+            'role': input.role.apiValue,
+            'fullName': input.fullName,
+            'dateOfBirth': _apiDate(input.dateOfBirth),
+            'acceptTerms': input.acceptTerms,
+          },
+        ),
+      );
+
   Future<AuthResult> verifyEmail({
     required String email,
     required String code,

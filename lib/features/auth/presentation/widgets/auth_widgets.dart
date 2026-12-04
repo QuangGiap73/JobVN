@@ -543,16 +543,21 @@ class AuthDivider extends StatelessWidget {
 // =====================================================
 
 class GoogleButton extends StatelessWidget {
-  const GoogleButton({super.key, required this.onPressed});
+  const GoogleButton({
+    super.key,
+    required this.onPressed,
+    this.loading = false,
+  });
 
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
+  final bool loading;
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
       width: double.infinity,
       child: OutlinedButton(
-        onPressed: onPressed,
+        onPressed: loading ? null : onPressed,
         style: OutlinedButton.styleFrom(
           minimumSize: const Size.fromHeight(46),
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
@@ -563,34 +568,43 @@ class GoogleButton extends StatelessWidget {
             borderRadius: BorderRadius.circular(10),
           ),
         ),
-        child: Row(
-          children: [
-            Image.asset(
-              'assets/icons/google_g.png',
-              width: 18,
-              height: 18,
-              filterQuality: FilterQuality.high,
-            ),
-            const Expanded(
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 8),
-                child: Text(
-                  'Tiếp tục với Google',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontFamily: 'Inter',
-                    fontSize: 16,
-                    fontWeight: FontWeight.w500,
-                    height: 1.2,
-                    letterSpacing: 0,
-                    color: Color(0xFF1A1A1A),
-                  ),
+        child: loading
+            ? const SizedBox(
+                width: 20,
+                height: 20,
+                child: CircularProgressIndicator(
+                  strokeWidth: 2,
+                  color: Color(0xFF6155F5),
                 ),
+              )
+            : Row(
+                children: [
+                  Image.asset(
+                    'assets/icons/google_g.png',
+                    width: 18,
+                    height: 18,
+                    filterQuality: FilterQuality.high,
+                  ),
+                  const Expanded(
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 8),
+                      child: Text(
+                        'Tiếp tục với Google',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontFamily: 'Inter',
+                          fontSize: 16,
+                          fontWeight: FontWeight.w500,
+                          height: 1.2,
+                          letterSpacing: 0,
+                          color: Color(0xFF1A1A1A),
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 18),
+                ],
               ),
-            ),
-            const SizedBox(width: 18),
-          ],
-        ),
       ),
     );
   }

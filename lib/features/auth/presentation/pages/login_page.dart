@@ -10,6 +10,7 @@ class LoginPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(loginControllerProvider);
+    final googleState = ref.watch(googleAuthControllerProvider);
     final controller = ref.read(loginControllerProvider.notifier);
     return AuthScaffold(
       child: Column(
@@ -20,7 +21,7 @@ class LoginPage extends ConsumerWidget {
             'Đăng nhập để tiếp tục hành trình của bạn',
           ),
           const SizedBox(height: 20),
-          FormError(state.errorMessage),
+          FormError(googleState.errorMessage ?? state.errorMessage),
           const FieldLabel('Email', required: true),
           TextFormField(
             style: authInputTextStyle,
@@ -76,10 +77,8 @@ class LoginPage extends ConsumerWidget {
             child: AuthDivider(),
           ),
           GoogleButton(
-            onPressed: () => _comingSoon(
-              context,
-              'Cần cấu hình Google Client ID để sử dụng đăng nhập Google.',
-            ),
+            loading: googleState.isLoading,
+            onPressed: () => _submitGoogle(context, ref),
           ),
           const SizedBox(height: 16),
           Wrap(
@@ -101,7 +100,7 @@ class LoginPage extends ConsumerWidget {
                 onTap: () {
                   ref
                       .read(registerControllerProvider.notifier)
-                      .roleChanged(AccountRole.jobSeeker);
+                      .startEmailRegistration(AccountRole.jobSeeker);
                   context.push('/register');
                 },
                 child: const SkipInkLinkText('Đăng ký'),
@@ -135,8 +134,29 @@ class LoginPage extends ConsumerWidget {
     }
   }
 
-  void _comingSoon(BuildContext context, String message) =>
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(message)));
+  Future<void> _submitGoogle(BuildContext context, WidgetRef ref) async {
+    final attempt = await ref
+        .read(googleAuthControllerProvider.notifier)
+        .submit();
+    if (!context.mounted || attempt == null) return;
+    final result = attempt.result;
+    if (result.status == AuthStatus.authenticated) {
+      context.go(
+        result.user?.role == AccountRole.jobSeeker
+            ? '/onboarding/career-stage'
+            : '/home',
+      );
+      return;
+    }
+    if (result.status == AuthStatus.googleSignupRequired &&
+        result.googleProfile != null) {
+      ref
+          .read(registerControllerProvider.notifier)
+          .configureGoogleSignup(
+            idToken: attempt.idToken,
+            profile: result.googleProfile!,
+          );
+      context.push('/register');
+    }
+  }
 }

@@ -2,21 +2,32 @@ import '../../../core/error/app_exception.dart';
 import '../../../core/storage/token_storage.dart';
 import '../domain/notification_repository.dart';
 import '../domain/notification_status.dart';
+import '../domain/notification_models.dart';
+import 'notification_mapper.dart';
 import 'notification_remote_data_source.dart';
 
 class NotificationRepositoryImpl implements NotificationRepository {
-  const NotificationRepositoryImpl(this._remote, this._tokens);
+  const NotificationRepositoryImpl(
+    this._remote,
+    this._tokens, {
+    this.accountId,
+  });
 
   final NotificationRemoteDataSource _remote;
   final TokenStorage _tokens;
+  final String? accountId;
 
-  @override
-  Future<NotificationStatus> getStatus() async {
+  Future<String> _accessToken() async {
     final tokens = await _tokens.read();
     if (tokens == null) {
       throw const AppException(message: 'Phiên đăng nhập đã hết hạn.');
     }
-    final json = await _remote.getStatus(tokens.accessToken);
+    return tokens.accessToken;
+  }
+
+  @override
+  Future<NotificationStatus> getStatus() async {
+    final json = await _remote.getStatus(await _accessToken(), accountId);
     return NotificationStatus(
       unreadCount: switch (json['unreadCount']) {
         num value => value.toInt(),
@@ -25,4 +36,39 @@ class NotificationRepositoryImpl implements NotificationRepository {
       cursor: json['cursor']?.toString() ?? '',
     );
   }
+
+  @override
+  Future<NotificationPage> getNotifications({
+    required int page,
+    int limit = 20,
+    NotificationServerFilter filter = NotificationServerFilter.all,
+  }) async => NotificationMapper.page(
+    await _remote.getNotifications(
+      token: await _accessToken(),
+      accountId: accountId,
+      page: page,
+      limit: limit,
+      filter: filter.name,
+    ),
+  );
+
+  @override
+  Future<int> markRead(String id) async => NotificationMapper.integer(
+    (await _remote.markRead(
+      await _accessToken(),
+      accountId,
+      id,
+    ))['unreadCount'],
+  );
+
+  @override
+  Future<int> markAllRead() async => NotificationMapper.integer(
+    (await _remote.markAllRead(await _accessToken(), accountId))['unreadCount'],
+  );
+
+  @override
+  Future<NotificationTarget?> getTarget(String id) async =>
+      NotificationMapper.target(
+        await _remote.getTarget(await _accessToken(), accountId, id),
+      );
 }

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/theme/app_icons.dart';
+
 import '../../../auth/presentation/providers/auth_providers.dart';
 import '../providers/seeker_profile_provider.dart';
 import '../widgets/profile_header.dart';
@@ -51,33 +53,33 @@ class SeekerProfilePage extends ConsumerWidget {
                     title: 'Hồ sơ của tôi',
                     items: [
                       ProfileMenuItemData(
-                        icon: Icons.phone_outlined,
+                        icon: AppIcons.contact,
                         label: 'Thông tin liên hệ',
                         onTap: () =>
                             context.push('/profile/contact-information'),
                       ),
                       ProfileMenuItemData(
-                        icon: Icons.auto_awesome_outlined,
+                        icon: AppIcons.skills,
                         label: 'Kỹ năng',
                         onTap: () => context.push('/profile/skills'),
                       ),
                       ProfileMenuItemData(
-                        icon: Icons.work_outline_rounded,
+                        icon: AppIcons.experience,
                         label: 'Kinh nghiệm',
                         onTap: () => context.push('/profile/experiences'),
                       ),
                       ProfileMenuItemData(
-                        icon: Icons.school_outlined,
+                        icon: AppIcons.education,
                         label: 'Học vấn',
                         onTap: () => context.push('/profile/educations'),
                       ),
                       ProfileMenuItemData(
-                        icon: Icons.calendar_month_outlined,
+                        icon: AppIcons.availability,
                         label: 'Lịch rảnh',
                         onTap: () => context.push('/profile/availability'),
                       ),
                       ProfileMenuItemData(
-                        icon: Icons.assignment_outlined,
+                        icon: AppIcons.cv,
                         label: 'CV của tôi',
                         onTap: () => context.push('/profile/cvs'),
                       ),
@@ -88,12 +90,12 @@ class SeekerProfilePage extends ConsumerWidget {
                     title: 'Quản lý tìm việc',
                     items: [
                       ProfileMenuItemData(
-                        icon: Icons.assignment_outlined,
+                        icon: AppIcons.appliedJobs,
                         label: 'Việc làm đã ứng tuyển',
                         onTap: () => comingSoon('Việc làm đã ứng tuyển'),
                       ),
                       ProfileMenuItemData(
-                        icon: Icons.bookmark_border_rounded,
+                        icon: AppIcons.saved,
                         label: 'Việc làm đã lưu',
                         onTap: () => comingSoon('Việc làm đã lưu'),
                       ),
@@ -104,7 +106,7 @@ class SeekerProfilePage extends ConsumerWidget {
                     title: 'Bảo mật',
                     items: [
                       ProfileMenuItemData(
-                        icon: Icons.lock_outline_rounded,
+                        icon: AppIcons.security,
                         label: session.account?.hasPassword == false
                             ? 'Thiết lập mật khẩu'
                             : 'Đổi mật khẩu',
@@ -119,12 +121,12 @@ class SeekerProfilePage extends ConsumerWidget {
                     title: 'Chính sách hỗ trợ',
                     items: [
                       ProfileMenuItemData(
-                        icon: Icons.article_outlined,
+                        icon: AppIcons.terms,
                         label: 'Điều khoản dịch vụ',
                         onTap: () => comingSoon('Điều khoản dịch vụ'),
                       ),
                       ProfileMenuItemData(
-                        icon: Icons.workspace_premium_outlined,
+                        icon: AppIcons.rating,
                         label: 'Đánh giá ứng dụng',
                         onTap: () => comingSoon('Đánh giá ứng dụng'),
                       ),
@@ -135,7 +137,7 @@ class SeekerProfilePage extends ConsumerWidget {
                     height: 46,
                     child: FilledButton.icon(
                       onPressed: () => _logout(context, ref),
-                      icon: const Icon(Icons.logout_rounded, size: 18),
+                      icon: const Icon(AppIcons.logout, size: 18),
                       label: const Text('Đăng xuất'),
                       style: FilledButton.styleFrom(
                         backgroundColor: const Color(0xFFFFE8E8),

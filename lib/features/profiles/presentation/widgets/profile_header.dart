@@ -1,4 +1,8 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
+
+import '../../../../core/theme/app_icons.dart';
 
 class ProfileHeader extends StatelessWidget {
   const ProfileHeader({
@@ -45,19 +49,7 @@ class ProfileHeader extends StatelessWidget {
                     ),
                     if (verified) ...[
                       const SizedBox(width: 6),
-                      ShaderMask(
-                        blendMode: BlendMode.srcIn,
-                        shaderCallback: (bounds) => const LinearGradient(
-                          begin: Alignment.centerLeft,
-                          end: Alignment.centerRight,
-                          colors: [Color(0xFF6248FF), Color(0xFFFF4848)],
-                        ).createShader(bounds),
-                        child: const Icon(
-                          Icons.verified_rounded,
-                          size: 17,
-                          color: Colors.white,
-                        ),
-                      ),
+                      const _VerifiedBadge(size: 17),
                     ],
                   ],
                 ),
@@ -86,7 +78,7 @@ class ProfileHeader extends StatelessWidget {
         height: 40,
         child: OutlinedButton.icon(
           onPressed: onEdit,
-          icon: const Icon(Icons.edit_outlined, size: 16),
+          icon: const Icon(AppIcons.edit, size: 16),
           label: const Text('Cập nhật thông tin cơ bản'),
           style: OutlinedButton.styleFrom(
             backgroundColor: Colors.white,
@@ -107,6 +99,84 @@ class ProfileHeader extends StatelessWidget {
       ),
     ],
   );
+}
+
+class _VerifiedBadge extends StatelessWidget {
+  const _VerifiedBadge({required this.size});
+
+  final double size;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    label: 'Tài khoản đã xác minh',
+    image: true,
+    child: CustomPaint(
+      size: Size.square(size),
+      painter: const _VerifiedBadgePainter(),
+    ),
+  );
+}
+
+class _VerifiedBadgePainter extends CustomPainter {
+  const _VerifiedBadgePainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final center = size.center(Offset.zero);
+    final outerRadius = size.shortestSide / 2;
+    final innerRadius = outerRadius * .87;
+    final badge = Path();
+
+    for (var index = 0; index < 16; index++) {
+      final angle = -math.pi / 2 + index * math.pi / 8;
+      final radius = index.isEven ? outerRadius : innerRadius;
+      final point = Offset(
+        center.dx + math.cos(angle) * radius,
+        center.dy + math.sin(angle) * radius,
+      );
+      if (index == 0) {
+        badge.moveTo(point.dx, point.dy);
+      } else {
+        badge.lineTo(point.dx, point.dy);
+      }
+    }
+    badge.close();
+
+    final bounds = Offset.zero & size;
+    canvas.drawShadow(badge, const Color(0x306155F5), 1, false);
+    canvas.drawPath(
+      badge,
+      Paint()
+        ..shader = const LinearGradient(
+          begin: Alignment.bottomLeft,
+          end: Alignment.topRight,
+          colors: [
+            Color(0xFF6155F5),
+            Color(0xFF7754F3),
+            Color(0xFFFF4868),
+            Color(0xFFFF6548),
+          ],
+          stops: [0, .34, .62, 1],
+        ).createShader(bounds),
+    );
+
+    final check = Path()
+      ..moveTo(size.width * .29, size.height * .52)
+      ..lineTo(size.width * .44, size.height * .67)
+      ..lineTo(size.width * .72, size.height * .36);
+    canvas.drawPath(
+      check,
+      Paint()
+        ..color = Colors.white
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = size.width * .105
+        ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round,
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant _VerifiedBadgePainter oldDelegate) => false;
 }
 
 class _Avatar extends StatelessWidget {

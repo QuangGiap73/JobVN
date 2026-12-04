@@ -51,6 +51,11 @@ class SavedJobsController extends Notifier<SavedJobsState> {
 
   void queryChanged(String value) => state = state.copyWith(query: value);
 
+  void applyFilter(SavedJobsFilter filter) =>
+      state = state.copyWith(filter: filter);
+
+  void clearFilter() => state = state.copyWith(filter: const SavedJobsFilter());
+
   Future<bool> remove(String jobId) async {
     if (state.removingIds.contains(jobId)) return false;
     final previousItems = state.items;

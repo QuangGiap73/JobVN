@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/theme/app_icons.dart';
 import '../../../jobs/presentation/widgets/job_summary_card.dart';
 import '../../domain/saved_job.dart';
 import '../providers/saved_jobs_provider.dart';
@@ -54,7 +55,8 @@ class SavedJobsPage extends ConsumerWidget {
                   const SizedBox(height: 16),
                   _SavedSearchBar(
                     onChanged: notifier.queryChanged,
-                    onFilterTap: () => _filterComingSoon(context),
+                    filtered: state.filter.active,
+                    onFilterTap: () => _showFilter(context, ref, state.filter),
                   ),
                   const SizedBox(height: 14),
                   Text(
@@ -129,22 +131,30 @@ class SavedJobsPage extends ConsumerWidget {
     context.push('/jobs/${item.jobId}');
   }
 
-  void _filterComingSoon(BuildContext context) {
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        const SnackBar(
-          content: Text('Bộ lọc việc đã lưu sẽ được triển khai tiếp.'),
-        ),
-      );
+  Future<void> _showFilter(
+    BuildContext context,
+    WidgetRef ref,
+    SavedJobsFilter initial,
+  ) async {
+    final result = await context.push<SavedJobsFilter>(
+      '/saved-jobs/filter',
+      extra: initial,
+    );
+    if (result == null || !context.mounted) return;
+    ref.read(savedJobsControllerProvider.notifier).applyFilter(result);
   }
 }
 
 class _SavedSearchBar extends StatelessWidget {
-  const _SavedSearchBar({required this.onChanged, required this.onFilterTap});
+  const _SavedSearchBar({
+    required this.onChanged,
+    required this.onFilterTap,
+    required this.filtered,
+  });
 
   final ValueChanged<String> onChanged;
   final VoidCallback onFilterTap;
+  final bool filtered;
 
   @override
   Widget build(BuildContext context) => SizedBox(
@@ -170,7 +180,7 @@ class _SavedSearchBar extends StatelessWidget {
                 color: Color(0x801A1A1A),
               ),
               prefixIcon: const Icon(
-                Icons.search_rounded,
+                AppIcons.search,
                 size: 24,
                 color: Color(0x991A1A1A),
               ),
@@ -197,15 +207,18 @@ class _SavedSearchBar extends StatelessWidget {
           width: 50,
           height: 50,
           child: Material(
-            color: Colors.white,
+            color: filtered ? const Color(0xFFE5E1FF) : Colors.white,
             shape: const CircleBorder(),
             child: InkWell(
               onTap: onFilterTap,
               customBorder: const CircleBorder(),
-              child: const Icon(
-                Icons.tune_rounded,
-                size: 24,
-                color: Color(0xFF1A1A1A),
+              child: RotatedBox(
+                quarterTurns: 1,
+                child: Icon(
+                  AppIcons.filter,
+                  size: 24,
+                  color: filtered ? Color(0xFF6155F5) : Color(0xFF1A1A1A),
+                ),
               ),
             ),
           ),
@@ -224,11 +237,7 @@ class _SavedJobsEmpty extends StatelessWidget {
     child: Center(
       child: Column(
         children: [
-          Icon(
-            Icons.bookmark_border_rounded,
-            size: 54,
-            color: Color(0x806155F5),
-          ),
+          Icon(AppIcons.saved, size: 54, color: Color(0x806155F5)),
           SizedBox(height: 12),
           Text(
             'Chưa có việc làm đã lưu',
@@ -297,7 +306,7 @@ class _UnavailableSavedJobCard extends StatelessWidget {
                   height: 18,
                   child: CircularProgressIndicator(strokeWidth: 2),
                 )
-              : const Icon(Icons.bookmark_remove_outlined),
+              : const Icon(AppIcons.savedRemove),
         ),
       ],
     ),

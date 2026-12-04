@@ -4,6 +4,7 @@ import '../../../../core/network/api_client.dart';
 import '../../../../core/storage/token_storage.dart';
 import '../../data/auth_remote_data_source.dart';
 import '../../data/auth_repository_impl.dart';
+import '../../data/google_identity_service.dart';
 import '../../domain/auth_models.dart';
 import '../../domain/auth_repository.dart';
 import '../auth_validators.dart';
@@ -19,12 +20,19 @@ final authRepositoryProvider = Provider<AuthRepository>(
     ref.watch(tokenStorageProvider),
   ),
 );
+final googleIdentityServiceProvider = Provider<GoogleIdentityService>(
+  (ref) => GoogleIdentityService(),
+);
 
 final sessionControllerProvider =
     NotifierProvider<SessionController, SessionState>(SessionController.new);
 final loginControllerProvider =
     NotifierProvider.autoDispose<LoginController, LoginState>(
       LoginController.new,
+    );
+final googleAuthControllerProvider =
+    NotifierProvider.autoDispose<GoogleAuthController, GoogleAuthState>(
+      GoogleAuthController.new,
     );
 final registerControllerProvider =
     NotifierProvider<RegisterController, RegisterState>(RegisterController.new);
@@ -109,9 +117,49 @@ class LoginController extends Notifier<LoginState> {
   }
 }
 
+class GoogleAuthController extends Notifier<GoogleAuthState> {
+  @override
+  GoogleAuthState build() => const GoogleAuthState();
+
+  Future<GoogleAuthAttempt?> submit() async {
+    if (state.isLoading) return null;
+    state = state.copyWith(status: SubmissionStatus.loading, clearError: true);
+    try {
+      final idToken = await ref
+          .read(googleIdentityServiceProvider)
+          .authenticate();
+      if (idToken == null) {
+        state = state.copyWith(status: SubmissionStatus.idle, clearError: true);
+        return null;
+      }
+      final result = await ref
+          .read(authRepositoryProvider)
+          .loginWithGoogle(idToken);
+      if (result.status == AuthStatus.authenticated && result.user != null) {
+        ref
+            .read(sessionControllerProvider.notifier)
+            .authenticated(result.user!);
+      }
+      state = state.copyWith(
+        status: SubmissionStatus.success,
+        clearError: true,
+      );
+      return GoogleAuthAttempt(result: result, idToken: idToken);
+    } on AppException catch (error) {
+      state = state.copyWith(
+        status: SubmissionStatus.failure,
+        errorMessage: error.message,
+      );
+      return null;
+    }
+  }
+}
+
 class RegisterController extends Notifier<RegisterState> {
   @override
   RegisterState build() => const RegisterState();
+  void startEmailRegistration(AccountRole role) =>
+      state = RegisterState(role: role);
   void roleChanged(AccountRole value) =>
       state = state.copyWith(role: value, clearError: true);
   void fullNameChanged(String value) =>
@@ -130,16 +178,33 @@ class RegisterController extends Notifier<RegisterState> {
       state = state.copyWith(obscurePassword: !state.obscurePassword);
   void toggleConfirmation() =>
       state = state.copyWith(obscureConfirmation: !state.obscureConfirmation);
+
+  void configureGoogleSignup({
+    required String idToken,
+    required GoogleProfile profile,
+  }) {
+    state = RegisterState(
+      role: state.role ?? AccountRole.jobSeeker,
+      fullName: profile.fullName,
+      email: profile.email,
+      dateOfBirth: state.dateOfBirth,
+      acceptTerms: state.acceptTerms,
+      googleIdToken: idToken,
+    );
+  }
+
   Future<AuthResult?> submit() async {
     final error = state.role == null
         ? 'Vui lòng chọn loại tài khoản.'
         : AuthValidators.fullName(state.fullName) ??
               AuthValidators.dateOfBirth(state.dateOfBirth) ??
               AuthValidators.email(state.email) ??
-              AuthValidators.password(state.password) ??
-              (state.password != state.confirmPassword
-                  ? 'Mật khẩu nhập lại chưa khớp.'
-                  : null) ??
+              (state.isGoogleSignup
+                  ? null
+                  : AuthValidators.password(state.password) ??
+                        (state.password != state.confirmPassword
+                            ? 'Mật khẩu nhập lại chưa khớp.'
+                            : null)) ??
               (!state.acceptTerms
                   ? 'Bạn cần đồng ý Điều khoản và Chính sách quyền riêng tư.'
                   : null);
@@ -152,23 +217,37 @@ class RegisterController extends Notifier<RegisterState> {
     }
     state = state.copyWith(status: SubmissionStatus.loading, clearError: true);
     try {
-      final result = await ref
-          .read(authRepositoryProvider)
-          .register(
-            RegistrationInput(
-              role: state.role!,
-              fullName: state.fullName.trim(),
-              email: state.email.trim(),
-              password: state.password,
-              confirmPassword: state.confirmPassword,
-              dateOfBirth: state.dateOfBirth!,
-              acceptTerms: state.acceptTerms,
-            ),
-          );
+      final repository = ref.read(authRepositoryProvider);
+      final result = state.isGoogleSignup
+          ? await repository.registerWithGoogle(
+              GoogleRegistrationInput(
+                idToken: state.googleIdToken!,
+                role: state.role!,
+                fullName: state.fullName.trim(),
+                dateOfBirth: state.dateOfBirth!,
+                acceptTerms: state.acceptTerms,
+              ),
+            )
+          : await repository.register(
+              RegistrationInput(
+                role: state.role!,
+                fullName: state.fullName.trim(),
+                email: state.email.trim(),
+                password: state.password,
+                confirmPassword: state.confirmPassword,
+                dateOfBirth: state.dateOfBirth!,
+                acceptTerms: state.acceptTerms,
+              ),
+            );
       state = state.copyWith(
         status: SubmissionStatus.success,
         clearError: true,
       );
+      if (result.user != null && result.status == AuthStatus.authenticated) {
+        ref
+            .read(sessionControllerProvider.notifier)
+            .authenticated(result.user!);
+      }
       return result;
     } on AppException catch (error) {
       state = state.copyWith(

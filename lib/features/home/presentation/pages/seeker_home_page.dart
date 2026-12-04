@@ -89,9 +89,8 @@ class SeekerHomePage extends ConsumerWidget {
                   const SizedBox(height: 20),
                   HomeSearchBar(
                     unreadCount: unreadCount,
-                    onSearchTap: () =>
-                        _comingSoon(context, 'Tìm kiếm việc làm'),
-                    onNotificationTap: () => _comingSoon(context, 'Thông báo'),
+                    onSearchTap: () => context.push('/jobs/search'),
+                    onNotificationTap: () => context.push('/notifications'),
                   ),
                   const SizedBox(height: 11),
                   ..._content(context, ref, state),

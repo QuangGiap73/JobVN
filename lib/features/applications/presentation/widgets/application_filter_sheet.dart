@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../../domain/my_application.dart';
-import 'application_status_text.dart';
 
 class ApplicationFilterResult {
   const ApplicationFilterResult({required this.status, required this.sort});
@@ -84,13 +83,24 @@ class _ApplicationFilterSheetState extends State<ApplicationFilterSheet> {
           ),
         ),
         const SizedBox(height: 6),
-        _statusTile(null, 'Tất cả', widget.counts.total),
-        for (final status in ApplicationStatus.values)
-          _statusTile(
-            status,
-            ApplicationStatusText.label(status),
-            widget.counts.forStatus(status),
-          ),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                _statusChip(null, 'Tất cả'),
+                const SizedBox(width: 7),
+                _statusChip(ApplicationStatus.submitted, 'Đã gửi'),
+                const SizedBox(width: 7),
+                _statusChip(ApplicationStatus.viewed, 'Đã xem'),
+                const SizedBox(width: 7),
+                _statusChip(ApplicationStatus.suitable, 'Phù hợp'),
+              ],
+            ),
+            const SizedBox(height: 8),
+            _statusChip(ApplicationStatus.unsuitable, 'Chưa phù hợp'),
+          ],
+        ),
         const Divider(height: 24),
         const Text(
           'Sắp xếp',
@@ -136,16 +146,42 @@ class _ApplicationFilterSheetState extends State<ApplicationFilterSheet> {
     ),
   );
 
-  Widget _statusTile(ApplicationStatus? status, String label, int count) =>
-      RadioGroup<ApplicationStatus?>(
-        groupValue: _status,
-        onChanged: (value) => setState(() => _status = value),
-        child: RadioListTile<ApplicationStatus?>(
-          value: status,
-          title: Text(label),
-          secondary: Text('$count'),
-          contentPadding: EdgeInsets.zero,
-          dense: true,
+  Widget _statusChip(ApplicationStatus? status, String label) {
+    final selected = _status == status;
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: () => setState(() => _status = status),
+        borderRadius: BorderRadius.circular(20),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 160),
+          curve: Curves.easeOut,
+          height: 38,
+          padding: const EdgeInsets.symmetric(horizontal: 13),
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: selected ? const Color(0xFFE5E1FF) : Colors.white,
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(
+              color: selected
+                  ? const Color(0x00FFFFFF)
+                  : const Color(0x241A1A1A),
+            ),
+          ),
+          child: Text(
+            label,
+            style: TextStyle(
+              fontFamily: 'Inter',
+              fontSize: 14,
+              height: 1,
+              fontWeight: FontWeight.w500,
+              color: selected
+                  ? const Color(0xFF6155F5)
+                  : const Color(0xB31A1A1A),
+            ),
+          ),
         ),
-      );
+      ),
+    );
+  }
 }

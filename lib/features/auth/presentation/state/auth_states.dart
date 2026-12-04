@@ -40,6 +40,26 @@ class LoginState {
   );
 }
 
+class GoogleAuthState {
+  const GoogleAuthState({
+    this.status = SubmissionStatus.idle,
+    this.errorMessage,
+  });
+
+  final SubmissionStatus status;
+  final String? errorMessage;
+  bool get isLoading => status == SubmissionStatus.loading;
+
+  GoogleAuthState copyWith({
+    SubmissionStatus? status,
+    String? errorMessage,
+    bool clearError = false,
+  }) => GoogleAuthState(
+    status: status ?? this.status,
+    errorMessage: clearError ? null : errorMessage ?? this.errorMessage,
+  );
+}
+
 class RegisterState {
   const RegisterState({
     this.role,
@@ -53,6 +73,7 @@ class RegisterState {
     this.obscureConfirmation = true,
     this.status = SubmissionStatus.idle,
     this.errorMessage,
+    this.googleIdToken,
   });
   final AccountRole? role;
   final String fullName;
@@ -65,7 +86,9 @@ class RegisterState {
   final bool obscureConfirmation;
   final SubmissionStatus status;
   final String? errorMessage;
+  final String? googleIdToken;
   bool get isLoading => status == SubmissionStatus.loading;
+  bool get isGoogleSignup => googleIdToken != null;
   RegisterState copyWith({
     AccountRole? role,
     String? fullName,
@@ -79,6 +102,7 @@ class RegisterState {
     SubmissionStatus? status,
     String? errorMessage,
     bool clearError = false,
+    String? googleIdToken,
   }) => RegisterState(
     role: role ?? this.role,
     fullName: fullName ?? this.fullName,
@@ -91,6 +115,7 @@ class RegisterState {
     obscureConfirmation: obscureConfirmation ?? this.obscureConfirmation,
     status: status ?? this.status,
     errorMessage: clearError ? null : errorMessage ?? this.errorMessage,
+    googleIdToken: googleIdToken ?? this.googleIdToken,
   );
 }
 

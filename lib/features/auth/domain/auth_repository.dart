@@ -3,6 +3,8 @@ import 'auth_models.dart';
 abstract interface class AuthRepository {
   Future<AuthResult> login({required String email, required String password});
   Future<AuthResult> register(RegistrationInput input);
+  Future<AuthResult> loginWithGoogle(String idToken);
+  Future<AuthResult> registerWithGoogle(GoogleRegistrationInput input);
   Future<AuthResult> verifyEmail({
     required String email,
     required String code,
