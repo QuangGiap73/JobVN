@@ -71,4 +71,19 @@ class NotificationRepositoryImpl implements NotificationRepository {
       NotificationMapper.target(
         await _remote.getTarget(await _accessToken(), accountId, id),
       );
+
+  @override
+  Future<void> registerFcmToken({
+    required String fcmToken,
+    required String platform,
+  }) async => _remote.registerFcmToken(
+    token: await _accessToken(),
+    accountId: accountId,
+    fcmToken: fcmToken,
+    platform: platform,
+  );
+
+  @override
+  Future<void> unregisterFcmToken(String fcmToken) async =>
+      _remote.unregisterFcmToken(await _accessToken(), accountId, fcmToken);
 }

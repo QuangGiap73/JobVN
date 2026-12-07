@@ -56,4 +56,29 @@ class NotificationRemoteDataSource {
     token: token,
     headers: _headers(accountId),
   );
+
+  Future<void> registerFcmToken({
+    required String token,
+    required String? accountId,
+    required String fcmToken,
+    required String platform,
+  }) async {
+    await _client.post(
+      '/devices/fcm-tokens',
+      token: token,
+      headers: _headers(accountId),
+      data: {'token': fcmToken, 'platform': platform},
+    );
+  }
+
+  Future<void> unregisterFcmToken(
+    String token,
+    String? accountId,
+    String fcmToken,
+  ) => _client.delete(
+    '/devices/fcm-tokens',
+    data: {'token': fcmToken},
+    token: token,
+    headers: _headers(accountId),
+  );
 }

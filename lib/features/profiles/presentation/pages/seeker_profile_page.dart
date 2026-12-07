@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/theme/app_icons.dart';
 
 import '../../../auth/presentation/providers/auth_providers.dart';
+import '../../../notifications/presentation/providers/push_notification_provider.dart';
 import '../providers/seeker_profile_provider.dart';
 import '../widgets/profile_header.dart';
 import '../widgets/profile_menu_section.dart';
@@ -164,6 +165,9 @@ class SeekerProfilePage extends ConsumerWidget {
   }
 
   Future<void> _logout(BuildContext context, WidgetRef ref) async {
+    await ref
+        .read(pushNotificationControllerProvider.notifier)
+        .unregisterBeforeLogout();
     await ref.read(sessionControllerProvider.notifier).logout();
     if (context.mounted) context.go('/login');
   }

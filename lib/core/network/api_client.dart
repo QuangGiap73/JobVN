@@ -124,12 +124,20 @@ class ApiClient {
     }
   }
 
-  Future<void> delete(String path, {String? token}) async {
+  Future<void> delete(
+    String path, {
+    Object? data,
+    String? token,
+    Map<String, String>? headers,
+  }) async {
     try {
       await _withTokenRefresh(
         token,
-        (effectiveToken) =>
-            _dio.delete<Object?>(path, options: _optionsFor(effectiveToken)),
+        (effectiveToken) => _dio.delete<Object?>(
+          path,
+          data: data,
+          options: _optionsFor(effectiveToken, headers),
+        ),
       );
     } on DioException catch (error) {
       throw _mapError(error);
@@ -263,6 +271,7 @@ class ApiClient {
         message: json['detail']?.toString() ?? 'Không thể xử lý yêu cầu.',
         code: json['code']?.toString(),
         statusCode: error.response?.statusCode,
+        details: json['errors'],
       );
     }
     final timedOut =
