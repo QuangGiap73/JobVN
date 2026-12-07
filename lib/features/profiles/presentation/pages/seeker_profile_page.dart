@@ -93,12 +93,12 @@ class SeekerProfilePage extends ConsumerWidget {
                       ProfileMenuItemData(
                         icon: AppIcons.appliedJobs,
                         label: 'Việc làm đã ứng tuyển',
-                        onTap: () => comingSoon('Việc làm đã ứng tuyển'),
+                        onTap: () => context.go('/home?tab=3'),
                       ),
                       ProfileMenuItemData(
                         icon: AppIcons.saved,
                         label: 'Việc làm đã lưu',
-                        onTap: () => comingSoon('Việc làm đã lưu'),
+                        onTap: () => context.go('/home?tab=1'),
                       ),
                     ],
                   ),
@@ -112,7 +112,7 @@ class SeekerProfilePage extends ConsumerWidget {
                             ? 'Thiết lập mật khẩu'
                             : 'Đổi mật khẩu',
                         onTap: session.account?.hasPassword == false
-                            ? () => comingSoon('Thiết lập mật khẩu')
+                            ? () => context.push('/profile/setup-password')
                             : () => context.push('/profile/change-password'),
                       ),
                     ],

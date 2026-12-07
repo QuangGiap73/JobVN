@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../shared/widgets/app_tab_background.dart';
+import '../../../onboarding/presentation/providers/onboarding_provider.dart';
 import '../providers/auth_providers.dart';
 import '../state/auth_states.dart';
 
@@ -19,13 +20,19 @@ class _SessionGatePageState extends ConsumerState<SessionGatePage> {
   @override
   Widget build(BuildContext context) {
     final session = ref.watch(sessionControllerProvider);
-    if (session.status != SessionStatus.checking && !_navigationScheduled) {
+    final hasSeenOnboarding = ref.watch(hasSeenOnboardingProvider);
+    if (session.status != SessionStatus.checking &&
+        hasSeenOnboarding.hasValue &&
+        !_navigationScheduled) {
       _navigationScheduled = true;
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
-        context.go(
-          session.status == SessionStatus.authenticated ? '/home' : '/login',
-        );
+        final destination = hasSeenOnboarding.requireValue
+            ? session.status == SessionStatus.authenticated
+                  ? '/home'
+                  : '/login'
+            : '/intro';
+        context.go(destination);
       });
     }
 

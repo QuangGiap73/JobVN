@@ -23,6 +23,12 @@ abstract interface class AuthRepository {
     required String newPassword,
     required String confirmPassword,
   });
+  Future<void> requestPasswordSetup();
+  Future<void> setupPassword({
+    required String code,
+    required String newPassword,
+    required String confirmPassword,
+  });
   Future<Account?> restoreSession();
   Future<void> logout();
 }

@@ -95,6 +95,33 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
+  Future<void> requestPasswordSetup() async {
+    final tokens = await _tokens.read();
+    if (tokens == null) {
+      throw const AppException(message: 'Phiên đăng nhập đã hết hạn.');
+    }
+    await _remote.requestPasswordSetup(token: tokens.accessToken);
+  }
+
+  @override
+  Future<void> setupPassword({
+    required String code,
+    required String newPassword,
+    required String confirmPassword,
+  }) async {
+    final tokens = await _tokens.read();
+    if (tokens == null) {
+      throw const AppException(message: 'Phiên đăng nhập đã hết hạn.');
+    }
+    await _remote.setupPassword(
+      token: tokens.accessToken,
+      code: code,
+      newPassword: newPassword,
+      confirmPassword: confirmPassword,
+    );
+  }
+
+  @override
   Future<Account?> restoreSession() async {
     var stored = await _tokens.read();
     if (stored == null) return null;

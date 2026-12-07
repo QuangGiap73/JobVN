@@ -32,6 +32,7 @@ class _JobMapPageState extends ConsumerState<JobMapPage> {
   MapController? mapController;
   Geographic? currentLocation;
   bool mapReady = false;
+  bool _isCameraMoving = false;
   bool goongConfigLoading = true;
   String? goongConfigError;
   String goongKey = '';
@@ -178,7 +179,10 @@ class _JobMapPageState extends ConsumerState<JobMapPage> {
         }
       },
       onEvent: (event) {
-        if (event is MapEventCameraIdle) {
+        if (event is MapEventStartMoveCamera || event is MapEventMoveCamera) {
+          _setCameraMoving(true);
+        } else if (event is MapEventCameraIdle) {
+          _setCameraMoving(false);
           _reportViewport(notifier);
         } else if (event is MapEventClick) {
           _handleMapTap(event, state);
@@ -186,7 +190,7 @@ class _JobMapPageState extends ConsumerState<JobMapPage> {
       },
       layers: _nativeLayers(state),
       children: [
-        _markerLayer(state),
+        if (!_isCameraMoving) _markerLayer(state),
         const Align(
           alignment: Alignment.topRight,
           child: SafeArea(
@@ -230,6 +234,7 @@ class _JobMapPageState extends ConsumerState<JobMapPage> {
         width: 2,
       ),
     ],
+    // Keep the user's location above job points when coordinates overlap.
     if (currentLocation case final location?)
       CircleLayer(
         points: [Feature(geometry: Point(location))],
@@ -239,6 +244,11 @@ class _JobMapPageState extends ConsumerState<JobMapPage> {
         strokeColor: Colors.white,
       ),
   ];
+
+  void _setCameraMoving(bool value) {
+    if (!mounted || _isCameraMoving == value) return;
+    setState(() => _isCameraMoving = value);
+  }
 
   Widget _markerLayer(JobMapState state) {
     final jobsById = {for (final job in state.jobs) job.id: job};

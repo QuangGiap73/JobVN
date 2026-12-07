@@ -29,6 +29,14 @@ class _AuthHomePageState extends ConsumerState<AuthHomePage> {
   }
 
   @override
+  void didUpdateWidget(covariant AuthHomePage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.initialTab != widget.initialTab) {
+      _currentTab = widget.initialTab.clamp(0, 4);
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     final account = ref.watch(sessionControllerProvider).account;
     return Scaffold(

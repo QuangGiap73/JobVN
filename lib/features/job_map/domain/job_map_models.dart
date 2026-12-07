@@ -64,7 +64,7 @@ class JobMapResult {
 }
 
 class JobMapQuery {
-  static const supportedRadiusKm = <int>[5, 10];
+  static const supportedRadiusKm = <int>[1, 3, 5, 10];
 
   const JobMapQuery({
     required this.viewport,

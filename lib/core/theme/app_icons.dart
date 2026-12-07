@@ -1,4 +1,4 @@
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:solar_icons_flutter/solar_icons_flutter.dart';
 
 /// Điểm truy cập icon dùng chung của JobVN.
@@ -34,7 +34,7 @@ abstract final class AppIcons {
   static const IconData security = SolarIconsLinear.lockKeyhole;
   static const IconData terms = SolarIconsLinear.documentText;
   static const IconData rating = SolarIconsLinear.medalStarCircle;
-  static const IconData logout = SolarIconsLinear.logout;
+  static const IconData logout = Icons.logout_outlined;
   static const IconData arrowLeft = SolarIconsLinear.altArrowLeft;
   static const IconData arrowRight = SolarIconsLinear.altArrowRight;
   static const IconData edit = SolarIconsLinear.pen;

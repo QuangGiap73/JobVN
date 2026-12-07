@@ -10,6 +10,7 @@ import '../../features/auth/presentation/pages/reset_password_page.dart';
 import '../../features/auth/presentation/pages/role_selection_page.dart';
 import '../../features/auth/presentation/pages/session_gate_page.dart';
 import '../../features/auth/presentation/pages/change_password_page.dart';
+import '../../features/auth/presentation/pages/setup_password_page.dart';
 import '../../features/auth/presentation/pages/verify_email_page.dart';
 import '../../features/profiles/presentation/pages/career_stage_page.dart';
 import '../../features/profiles/presentation/pages/availability_page.dart';
@@ -30,11 +31,13 @@ import '../../features/saved_jobs/presentation/state/saved_jobs_state.dart';
 import '../../features/discovery/presentation/pages/job_search_page.dart';
 import '../../features/job_map/presentation/pages/job_map_page.dart';
 import '../../features/notifications/presentation/pages/notifications_page.dart';
+import '../../features/onboarding/presentation/pages/onboarding_page.dart';
 
 final appRouter = GoRouter(
   initialLocation: '/',
   routes: [
     GoRoute(path: '/', builder: (_, _) => const SessionGatePage()),
+    GoRoute(path: '/intro', builder: (_, _) => const OnboardingPage()),
     GoRoute(path: '/login', builder: (_, _) => const LoginPage()),
     GoRoute(
       path: '/forgot-password',
@@ -124,6 +127,11 @@ final appRouter = GoRouter(
       path: '/profile/change-password',
       pageBuilder: (_, state) =>
           _profileSlidePage(state: state, child: const ChangePasswordPage()),
+    ),
+    GoRoute(
+      path: '/profile/setup-password',
+      pageBuilder: (_, state) =>
+          _profileSlidePage(state: state, child: const SetupPasswordPage()),
     ),
     GoRoute(
       path: '/profile/basic-information',

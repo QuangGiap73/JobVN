@@ -105,6 +105,27 @@ class AuthRemoteDataSource {
     );
   }
 
+  Future<void> requestPasswordSetup({required String token}) async {
+    await _client.post('/auth/password/setup/request-otp', token: token);
+  }
+
+  Future<void> setupPassword({
+    required String token,
+    required String code,
+    required String newPassword,
+    required String confirmPassword,
+  }) async {
+    await _client.post(
+      '/auth/password/setup',
+      token: token,
+      data: {
+        'code': code,
+        'newPassword': newPassword,
+        'confirmPassword': confirmPassword,
+      },
+    );
+  }
+
   Future<Account> me(String token) async =>
       AuthMapper.account(await _client.get('/auth/me', token: token));
 
